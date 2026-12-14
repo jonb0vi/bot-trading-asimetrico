@@ -8,14 +8,16 @@
   "kill_switch_dia": false,
   "parada_global": false,
   "ultima_vela_utc": "2026-12-14T16:00:00+00:00",
-  "fuente_velas": "binance_futuros",
+  "fuente_velas": "binance_spot",
   "posiciones": {},
-  "actualizado_utc": "2026-12-14 20:48 UTC",
+  "actualizado_utc": "2026-12-14 21:44 UTC",
+  "comisiones_totales": 0.0,
+  "slippage_total": 0.0,
   "modo": "paper-local",
   "pipeline": {
     "scout": {
       "total": 3,
-      "ultimo": "16:00 vela 4h 14/12 16:00 UTC descargada · cierres BTC 46789.5, ETH 1446.8, SOL 57.06"
+      "ultimo": "16:00 vela 4h 14/12 16:00 UTC descargada · cierres BTC 46808.3, ETH 1447.41, SOL 57.1"
     },
     "filter": {
       "pasan": 0,
@@ -33,13 +35,11 @@
     },
     "risk": {
       "total": 0,
-      "ultimo": "16:00 kill-switch OK · parada OK (repaso --forzar, sin operar)"
+      "ultimo": "16:00 kill-switch OK · parada OK · 0 stops vigilados"
     },
     "logger": {
       "lineas": 7,
-      "ultimo": "16:00 repaso --forzar guardado · capital 300.00 USDT · 0 abiertas"
+      "ultimo": "16:00 ciclo guardado · capital 300.00 USDT · 0 abiertas"
     }
-  },
-  "comisiones_totales": 0.0,
-  "slippage_total": 0.0
+  }
 }

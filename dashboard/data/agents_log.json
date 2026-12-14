@@ -3,7 +3,7 @@
   "ts": "2026-12-14 16:00:00",
   "agente": "SCOUT",
   "simbolo": "ALL",
-  "texto": "vela 4h 14/12 16:00 UTC descargada · cierres BTC 46789.5, ETH 1446.8, SOL 57.06"
+  "texto": "vela 4h 14/12 16:00 UTC descargada · cierres BTC 46808.3, ETH 1447.41, SOL 57.1"
  },
  {
   "ts": "2026-12-14 16:00:00",
@@ -25,20 +25,20 @@
  },
  {
   "ts": "2026-12-14 16:00:00",
+  "agente": "RISK",
+  "simbolo": "ALL",
+  "texto": "kill-switch OK · parada OK · 0 stops vigilados"
+ },
+ {
+  "ts": "2026-12-14 16:00:00",
   "agente": "ANALYST",
   "simbolo": "ALL",
   "texto": "sin candidatos"
  },
  {
   "ts": "2026-12-14 16:00:00",
-  "agente": "RISK",
-  "simbolo": "ALL",
-  "texto": "kill-switch OK · parada OK (repaso --forzar, sin operar)"
- },
- {
-  "ts": "2026-12-14 16:00:00",
   "agente": "LOGGER",
   "simbolo": "ALL",
-  "texto": "repaso --forzar guardado · capital 300.00 USDT · 0 abiertas"
+  "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
  }
 ]
