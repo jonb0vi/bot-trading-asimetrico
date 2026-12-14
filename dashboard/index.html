@@ -198,7 +198,9 @@
   .reg-bull { background: var(--green-soft); color: var(--green); }
   .reg-bear { background: var(--red-soft); color: var(--red); }
   .ac-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
-  .ac-price { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--green); }
+  .ac-price { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--green); transition: color 0.18s; }
+  .tick-up { color: #34d399 !important; text-shadow: 0 0 10px rgba(52, 211, 153, 0.55); }
+  .tick-dn { color: #f87171 !important; text-shadow: 0 0 10px rgba(248, 113, 113, 0.55); }
   .ac-sub { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
   .ac-stats {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
@@ -317,7 +319,7 @@
 
       <div class="section-title">
         <span>Activos monitorizados (regla 4h congelada)</span>
-        <span style="font-size:11px;color:var(--muted);font-weight:400">Precios en vivo cada 15 s · Datos backtest 3 años</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:400" id="feedStatus">Streaming en tiempo real (WebSocket Binance) · Backtest 3a</span>
       </div>
       <div class="assets-grid">
         <div class="asset-card">
@@ -576,6 +578,7 @@ async function fetchLiveMarket() {
       if (kr.ok) {
         const klines = await kr.json();
         const closes = klines.map(k => parseFloat(k[4]));
+        sparkBuffers[sym] = closes.slice();
         const col = closes[closes.length-1] >= closes[0] ? "#10b981" : "#ef4444";
         drawSpark("sp-" + sym, closes, col);
       }
@@ -612,6 +615,7 @@ async function loadBotState() {
     } catch (_) {}
   }
   if (!state) return;   // modo standalone: se queda la vista de referencia
+  lastBotState = state;
 
   CAP0 = num(state.capital_inicial, 300);
   const cap = num(state.capital, CAP0);
@@ -698,6 +702,99 @@ async function loadBotState() {
   }
 }
 
+let lastBotState = null;
+let sparkBuffers = { BTCUSDT: [], ETHUSDT: [], SOLUSDT: [] };
+let wsSocket = null;
+
+function formatPx(px) {
+  return px >= 1000 ? px.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : px.toFixed(2);
+}
+
+function updateLiveTick(sym, px) {
+  const prev = livePrices[sym];
+  livePrices[sym] = px;
+  const fmt = formatPx(px);
+  const tEl = document.getElementById("t-" + sym);
+  const pEl = document.getElementById("p-" + sym);
+  const cls = prev && px > prev ? "tick-up" : (prev && px < prev ? "tick-dn" : "");
+  if (tEl) {
+    tEl.textContent = fmt;
+    if (cls) { tEl.classList.remove("tick-up", "tick-dn"); tEl.classList.add(cls); setTimeout(() => tEl.classList.remove(cls), 350); }
+  }
+  if (pEl) {
+    pEl.textContent = "$" + fmt;
+    if (cls) { pEl.classList.remove("tick-up", "tick-dn"); pEl.classList.add(cls); setTimeout(() => pEl.classList.remove(cls), 350); }
+  }
+  if (sparkBuffers[sym] && sparkBuffers[sym].length > 1) {
+    sparkBuffers[sym][sparkBuffers[sym].length - 1] = px;
+    const arr = sparkBuffers[sym];
+    drawSpark("sp-" + sym, arr, arr[arr.length - 1] >= arr[0] ? "#10b981" : "#ef4444");
+  }
+  recalcLiveEquity();
+}
+
+function recalcLiveEquity() {
+  if (!lastBotState) return;
+  const entries = Object.entries(lastBotState.posiciones || {}).filter(([, v]) => v);
+  if (!entries.length) return;
+  let totalUpnl = 0;
+  const box = document.getElementById("openPositions");
+  box.innerHTML = entries.map(([sym, p]) => {
+    const dirN = Number(p.direccion) === -1 ? -1 : 1;
+    const ent = num(p.precio_entrada), qty = num(p.cantidad), stop = num(p.stop);
+    const px = livePrices[sym] || ent;
+    const dir = dirN === 1 ? "LARGO" : "CORTO";
+    const upnl = (px - ent) * qty * dirN;
+    totalUpnl += upnl;
+    return `<div class="pos-item">
+      <div class="pos-top"><span>${sym} · ${dir}</span><span style="color:${upnl>=0?'var(--green)':'var(--red)'}">${upnl>=0?'+':''}${upnl.toFixed(2)} €</span></div>
+      <div style="color:var(--muted)">${qty} @ ${ent} · Stop ${stop}${p.stop !== p.stop_inicial ? " (trailing)" : ""}</div>
+      <div style="color:var(--muted)">Riesgo inicial ${num(p.riesgo_eur).toFixed(2)} € · ${String(p.senal_utc || "").slice(0, 16).replace("T", " ")}</div>
+    </div>`;
+  }).join("");
+  const cap = num(lastBotState.capital, CAP0);
+  const eqLive = cap + totalUpnl;
+  const pnlLive = eqLive - CAP0;
+  const sg = pnlLive >= 0 ? "+" : "";
+  document.getElementById("k-equity").textContent = `${eqLive.toFixed(2)} €`;
+  document.getElementById("k-equity").className = "hk-val " + (pnlLive >= 0 ? "green" : "red");
+  document.getElementById("k-pnl").textContent = `${sg}${pnlLive.toFixed(2)} €`;
+  document.getElementById("k-pnl").className = "hk-val " + (pnlLive >= 0 ? "green" : "red");
+  document.getElementById("k-pnl-pct").textContent = `${sg}${(CAP0 ? 100 * pnlLive / CAP0 : 0).toFixed(2)} %`;
+}
+
+function connectWebSocket(endpointIdx = 0) {
+  const streams = SYMBOLS.map(s => s.toLowerCase() + "@miniTicker").join("/");
+  const urls = [
+    `wss://fstream.binance.com/stream?streams=${streams}`,
+    `wss://stream.binance.com:9443/stream?streams=${streams}`
+  ];
+  try {
+    if (wsSocket) { try { wsSocket.close(); } catch (_) {} }
+    const ws = new WebSocket(urls[endpointIdx % urls.length]);
+    wsSocket = ws;
+    ws.onopen = () => {
+      const pill = document.getElementById("modePill");
+      if (pill) pill.innerHTML = `<span class="dot"></span> EN DIRECTO · PAPER 300 €`;
+    };
+    ws.onmessage = ev => {
+      try {
+        const msg = JSON.parse(ev.data);
+        const d = msg.data || msg;
+        if (d && d.s && d.c) {
+          updateLiveTick(d.s, parseFloat(d.c));
+          const fs = document.getElementById("feedStatus");
+          if (fs) fs.textContent = `● EN DIRECTO (WebSocket) · último tick ${new Date().toLocaleTimeString("es-ES")}`;
+        }
+      } catch (_) {}
+    };
+    ws.onerror = () => { try { ws.close(); } catch (_) {} };
+    ws.onclose = () => {
+      setTimeout(() => connectWebSocket(endpointIdx + 1), 4000);
+    };
+  } catch (_) {}
+}
+
 function refreshAll() {
   fetchLiveMarket();
   loadBotState();
@@ -711,7 +808,9 @@ drawSpark("sp-SOLUSDT", [56.2,56.8,56.5,57.1,56.9,57.06], "#10b981");
 updateCountdown();
 setInterval(updateCountdown, 1000);
 refreshAll();
-setInterval(fetchLiveMarket, 15000);
+connectWebSocket(0);
+setInterval(loadBotState, 60000);
+setInterval(fetchLiveMarket, 30000);
 </script>
 </body>
 </html>
