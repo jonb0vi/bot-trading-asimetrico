@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "capital_inicial": 300.0,
+  "capital": 300.0,
+  "pico_capital": 300.0,
+  "dia_utc": "2026-12-14",
+  "capital_inicio_dia": 300.0,
+  "kill_switch_dia": false,
+  "parada_global": false,
+  "ultima_vela_utc": "2026-12-14T16:00:00+00:00",
+  "fuente_velas": "binance_futuros",
+  "posiciones": {},
+  "actualizado_utc": "2026-12-14 20:48 UTC",
+  "modo": "paper-local"
+}

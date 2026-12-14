@@ -1,0 +1,7 @@
+# Nunca subir claves ni archivos temporales
+.env
+*.env
+__pycache__/
+*.pyc
+.pytest_cache/
+datos/*.csv

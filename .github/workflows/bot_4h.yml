@@ -1,0 +1,66 @@
+name: Bot Trading Asimetrico 4h (Testnet)
+
+on:
+  schedule:
+    # Se despierta 2 minutos después del cierre de cada vela de 4h UTC
+    # (00:02, 04:02, 08:02, 12:02, 16:02 y 20:02 UTC)
+    - cron: '2 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'Modo de ejecución (paper-local, live-testnet o dry-run)'
+        required: true
+        default: 'paper-local'
+        type: choice
+        options:
+          - paper-local
+          - live-testnet
+          - dry-run
+
+permissions:
+  contents: write
+
+jobs:
+  ejecutar-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar ciclo de 4h
+        env:
+          BINANCE_TESTNET_API_KEY: ${{ secrets.BINANCE_TESTNET_API_KEY }}
+          BINANCE_TESTNET_API_SECRET: ${{ secrets.BINANCE_TESTNET_API_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MODO="${{ github.event.inputs.modo || 'paper-local' }}"
+          if [ "$MODO" = "dry-run" ]; then
+            python bot_testnet.py --dry-run
+          elif [ "$MODO" = "live-testnet" ] && [ -n "$BINANCE_TESTNET_API_KEY" ]; then
+            python bot_testnet.py --live-testnet
+          else
+            python bot_testnet.py --paper-local
+          fi
+
+      - name: Guardar estado y registro de operaciones
+        run: |
+          mkdir -p dashboard/data
+          [ -f estado_bot.json ] && cp estado_bot.json dashboard/data/estado_bot.json
+          [ -f resultados/paper_trades.csv ] && cp resultados/paper_trades.csv dashboard/data/paper_trades.csv
+          git config user.name "bot-trading-4h"
+          git config user.email "bot@users.noreply.github.com"
+          git add estado_bot.json resultados/paper_trades.csv dashboard/data/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "bot: estado 4h $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi

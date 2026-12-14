@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsymBot 4h — Dashboard en Tiempo Real (Testnet)</title>
+<style>
+  :root {
+    --bg: #0b0a12;
+    --bg-grad: radial-gradient(ellipse 85% 42% at 52% 0%, rgba(139, 92, 246, 0.24), rgba(11, 10, 18, 0) 70%);
+    --panel: #13111f;
+    --panel-2: #191628;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-bright: rgba(167, 139, 250, 0.28);
+    --text: #f3f4f6;
+    --muted: #94a3b8;
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.14);
+    --amber: #f59e0b;
+    --violet: #8b5cf6;
+    --violet-soft: rgba(139, 92, 246, 0.18);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .shell {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 16px 18px 28px;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .logo {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f59e0b, #8b5cf6);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 13px; color: #0b0a12;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .pill.live { color: var(--green); border-color: rgba(16, 185, 129, 0.35); background: var(--green-soft); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ticker-pill {
+    font-family: var(--mono); font-size: 11.5px;
+    padding: 4px 9px; border-radius: 7px;
+    background: var(--panel); border: 1px solid var(--border);
+  }
+  .ticker-pill span { color: var(--muted); margin-right: 4px; }
+
+  /* Layout grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Hero KPI strip */
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.14), rgba(19, 17, 31, 0.92));
+    border: 1px solid var(--border-bright);
+    margin-bottom: 14px;
+  }
+  @media (max-width: 720px) {
+    .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .hk-lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .hk-val { font-size: 20px; font-weight: 700; font-family: var(--mono); letter-spacing: -0.02em; }
+  .hk-val.green { color: var(--green); text-shadow: 0 0 18px rgba(16, 185, 129, 0.25); }
+  .hk-val.red { color: var(--red); }
+  .hk-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+
+  /* Epoch / countdown bar */
+  .epoch-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 14px;
+  }
+  .epoch-left { display: flex; align-items: center; gap: 10px; }
+  .epoch-icon {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35);
+    color: var(--amber); display: grid; place-items: center; font-weight: 700; font-size: 12px;
+  }
+  .prog-wrap { flex: 1; min-width: 140px; max-width: 240px; }
+  .prog-track { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--violet)); width: 42%; transition: width 0.4s; }
+
+  /* Chart card */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .chart-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tabs { display: inline-flex; background: var(--bg); padding: 3px; border-radius: 9px; border: 1px solid var(--border); }
+  .tab {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 5px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .tab.active { background: var(--violet-soft); color: #ddd6fe; }
+  .alloc { font-size: 11px; color: var(--muted); font-family: var(--mono); display: flex; gap: 10px; flex-wrap: wrap; }
+  .alloc b { color: var(--green); font-weight: 600; }
+
+  .chart-stage { position: relative; width: 100%; height: 245px; }
+  .tooltip {
+    position: absolute; display: none; pointer-events: none;
+    background: #ffffff; color: #0f172a;
+    padding: 8px 10px; border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    font-size: 11px; font-family: var(--mono); min-width: 135px; z-index: 10;
+  }
+  .tooltip .t-date { color: #64748b; font-size: 10px; margin-bottom: 3px; }
+  .tooltip .t-val { font-weight: 700; font-size: 12px; }
+  .tooltip .t-pnl { color: #059669; font-weight: 700; }
+  .tooltip .t-pnl.neg { color: #dc2626; }
+
+  /* Bottom 3 asset cards */
+  .section-title { font-size: 13px; font-weight: 600; margin: 16px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+  .assets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .assets-grid { grid-template-columns: 1fr; }
+  }
+  .asset-card {
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.11), var(--panel) 55%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ac-head { display: flex; align-items: center; justify-content: space-between; }
+  .ac-name { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; }
+  .ac-badge {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #fff;
+  }
+  .badge-btc { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .badge-eth { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+  .badge-sol { background: linear-gradient(135deg, #10b981, #8b5cf6); }
+  .reg-tag {
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .reg-bull { background: var(--green-soft); color: var(--green); }
+  .reg-bear { background: var(--red-soft); color: var(--red); }
+  .ac-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .ac-price { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--green); }
+  .ac-sub { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+  .ac-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    padding-top: 8px; border-top: 1px solid var(--border); font-family: var(--mono);
+  }
+  .ac-stats .sl { font-size: 9.5px; color: var(--muted); }
+  .ac-stats .sv { font-size: 11.5px; font-weight: 600; }
+
+  /* Right sidebar */
+  .sidebar { display: flex; flex-direction: column; gap: 14px; }
+  .sb-head { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .sb-val { font-family: var(--mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .sb-val.green { color: var(--green); }
+  .kv-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .kv { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .kv span:first-child { color: var(--muted); }
+  .kv span:last-child { font-family: var(--mono); font-weight: 600; }
+  .btn-primary {
+    width: 100%; border: 0; border-radius: 10px; padding: 10px 12px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #06281e; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    transition: filter 0.15s;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .pos-item {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px; margin-top: 8px; font-family: var(--mono); font-size: 11px;
+  }
+  .pos-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+  .trades-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; margin-top: 8px; }
+  .trades-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 5px 4px; border-bottom: 1px solid var(--border); }
+  .trades-table td { padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .right { text-align: right; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">4H</div>
+      <span>AsymBot · 4h Prudente</span>
+      <span class="pill live" id="modePill"><span class="dot"></span> TESTNET · 300 USDT</span>
+    </div>
+    <div class="top-right">
+      <div class="ticker-pill"><span>BTC</span><strong id="t-BTCUSDT">46,789.5</strong></div>
+      <div class="ticker-pill"><span>ETH</span><strong id="t-ETHUSDT">1,446.8</strong></div>
+      <div class="ticker-pill"><span>SOL</span><strong id="t-SOLUSDT">57.06</strong></div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <!-- Left Column -->
+    <div>
+      <div class="hero-kpis">
+        <div>
+          <div class="hk-lbl">Capital Equity</div>
+          <div class="hk-val green" id="k-equity">300.00 €</div>
+          <div class="hk-sub" id="k-eq-sub">Inicio: 300.00 €</div>
+        </div>
+        <div>
+          <div class="hk-lbl">PnL Neto</div>
+          <div class="hk-val green" id="k-pnl">+0.00 €</div>
+          <div class="hk-sub" id="k-pnl-pct">+0.00 %</div>
+        </div>
+        <div>
+          <div class="hk-lbl">Win Rate</div>
+          <div class="hk-val" id="k-wr">—</div>
+          <div class="hk-sub" id="k-ops">0 operaciones</div>
+        </div>
+        <div>
+          <div class="hk-lbl">Max Drawdown</div>
+          <div class="hk-val" id="k-dd">0.0 %</div>
+          <div class="hk-sub">Límite parada: −25 %</div>
+        </div>
+        <div>
+          <div class="hk-lbl">Profit Factor</div>
+          <div class="hk-val" id="k-pf">—</div>
+          <div class="hk-sub">Riesgo: 2 % (6 €)</div>
+        </div>
+      </div>
+
+      <div class="epoch-bar">
+        <div class="epoch-left">
+          <div class="epoch-icon">⏱</div>
+          <div>
+            <div style="font-size:11px;color:var(--muted)">Próximo cierre de vela 4h (ejecución GitHub Actions)</div>
+            <div style="font-family:var(--mono);font-weight:700;font-size:13px" id="countdown">--h --m --s</div>
+          </div>
+        </div>
+        <div class="prog-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;font-family:var(--mono)">
+            <span id="lastCandle">Última vela: 2026-12-14 16:00 UTC</span>
+            <span id="dataSource">Binance Futuros</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="candleProg"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chart-top">
+          <div class="tabs">
+            <button class="tab active" id="tabEq" onclick="setChartMode('equity')">Account Value</button>
+            <button class="tab" id="tabPnl" onclick="setChartMode('pnl')">PnL (€)</button>
+          </div>
+          <div class="alloc">
+            <span>Activos: <b>BTC</b> · <b>ETH</b> · <b>SOL</b></span>
+            <span>Tope: <b>1 pos/dirección</b></span>
+            <span id="chartTag" style="color:var(--amber)">Curva backtest ref. (esperando ops testnet)</span>
+          </div>
+        </div>
+        <div class="chart-stage" id="chartStage">
+          <svg id="mainSvg" viewBox="0 0 760 240" width="100%" height="240" style="display:block"></svg>
+          <div class="tooltip" id="tooltip"></div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>Activos monitorizados (regla 4h congelada)</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:400">Precios en vivo cada 15 s · Datos backtest 3 años</span>
+      </div>
+      <div class="assets-grid">
+        <div class="asset-card">
+          <div class="ac-head">
+            <div class="ac-name"><span class="ac-badge badge-btc">₿</span> BTCUSDT</div>
+            <span class="reg-tag reg-bear" id="reg-BTCUSDT">EMA200 ↓</span>
+          </div>
+          <div class="ac-mid">
+            <div>
+              <div class="ac-price" id="p-BTCUSDT">$46,789.5</div>
+              <div class="ac-sub" id="pos-BTCUSDT">Sin posición abierta</div>
+            </div>
+            <svg id="sp-BTCUSDT" viewBox="0 0 90 32" width="90" height="32"></svg>
+          </div>
+          <div class="ac-stats">
+            <div><div class="sl">ROI 3a</div><div class="sv" style="color:var(--green)">+74.7%</div></div>
+            <div><div class="sl">Max DD</div><div class="sv">−9.2%</div></div>
+            <div><div class="sl">PF</div><div class="sv">2.26</div></div>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="ac-head">
+            <div class="ac-name"><span class="ac-badge badge-eth">Ξ</span> ETHUSDT</div>
+            <span class="reg-tag reg-bear" id="reg-ETHUSDT">EMA200 ↓</span>
+          </div>
+          <div class="ac-mid">
+            <div>
+              <div class="ac-price" id="p-ETHUSDT">$1,446.8</div>
+              <div class="ac-sub" id="pos-ETHUSDT">Sin posición abierta</div>
+            </div>
+            <svg id="sp-ETHUSDT" viewBox="0 0 90 32" width="90" height="32"></svg>
+          </div>
+          <div class="ac-stats">
+            <div><div class="sl">ROI 3a*</div><div class="sv" style="color:var(--green)">+83.8%</div></div>
+            <div><div class="sl">Max DD</div><div class="sv">−16.7%</div></div>
+            <div><div class="sl">PF</div><div class="sv">1.97</div></div>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="ac-head">
+            <div class="ac-name"><span class="ac-badge badge-sol">◎</span> SOLUSDT</div>
+            <span class="reg-tag reg-bear" id="reg-SOLUSDT">EMA200 ↓</span>
+          </div>
+          <div class="ac-mid">
+            <div>
+              <div class="ac-price" id="p-SOLUSDT">$57.06</div>
+              <div class="ac-sub" id="pos-SOLUSDT">Sin posición abierta</div>
+            </div>
+            <svg id="sp-SOLUSDT" viewBox="0 0 90 32" width="90" height="32"></svg>
+          </div>
+          <div class="ac-stats">
+            <div><div class="sl">ROI 3a*</div><div class="sv" style="color:var(--green)">+83.8%</div></div>
+            <div><div class="sl">Max DD</div><div class="sv">−16.7%</div></div>
+            <div><div class="sl">PF</div><div class="sv">1.97</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="sidebar">
+      <div class="card">
+        <div class="sb-head">
+          <div>
+            <div class="hk-lbl">Capital Asignado</div>
+            <div class="sb-val" id="sb-cap">300.00 €</div>
+          </div>
+          <div>
+            <div class="hk-lbl">Ganancia Total</div>
+            <div class="sb-val green" id="sb-earned">+0.00 €</div>
+          </div>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span>Riesgo por operación</span><span>2.0 % (6.00 €)</span></div>
+          <div class="kv"><span>Apalancamiento máx.</span><span>5× (Aislado)</span></div>
+          <div class="kv"><span>Kill-switch diario (−6 %)</span><span id="sb-kill" style="color:var(--green)">ACTIVO · OK</span></div>
+          <div class="kv"><span>Parada global (−25 %)</span><span id="sb-stop" style="color:var(--green)">ACTIVO · OK</span></div>
+          <div class="kv"><span>Protección nocturna</span><span style="color:var(--green)">STOP en exchange</span></div>
+        </div>
+        <button class="btn-primary" onclick="refreshAll()">↻ Actualizar precios y estado</button>
+
+        <div style="margin-top:14px;font-weight:600;font-size:12px">Posiciones abiertas</div>
+        <div id="openPositions">
+          <div class="pos-item" style="color:var(--muted);text-align:center">
+            0 posiciones abiertas (esperando señal 4h)
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600;font-size:12.5px;margin-bottom:4px">Últimas operaciones (Testnet)</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Se actualiza automáticamente cada 4h desde <code style="color:#cbd5e1">paper_trades.csv</code></div>
+        <div style="overflow-x:auto">
+          <table class="trades-table">
+            <thead><tr><th>Fecha</th><th>Par</th><th>Dir</th><th class="right">R</th><th class="right">PnL €</th></tr></thead>
+            <tbody id="tradesBody">
+              <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:12px 4px">Sin cierres todavía — listo para arrancar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT"];
+let chartMode = "equity";
+let livePrices = { BTCUSDT: 46789.5, ETHUSDT: 1446.8, SOLUSDT: 57.06 };
+
+// Curva de referencia (3 años backtest 4h prudente) mientras paper_trades.csv aún tiene 0 operaciones
+const REF_CURVE = [
+  { d: "2024-01", v: 300.0 }, { d: "2024-03", v: 352.4 }, { d: "2024-05", v: 373.8 },
+  { d: "2024-07", v: 358.1 }, { d: "2024-09", v: 344.2 }, { d: "2024-11", v: 355.5 },
+  { d: "2025-01", v: 381.9 }, { d: "2025-04", v: 372.0 }, { d: "2025-07", v: 418.4 },
+  { d: "2025-10", v: 461.2 }, { d: "2026-01", v: 488.6 }, { d: "2026-04", v: 580.4 },
+  { d: "2026-07", v: 562.1 }, { d: "2026-10", v: 540.8 }, { d: "2026-12", v: 551.3 }
+];
+let currentCurve = REF_CURVE.slice();
+let CAP0 = 300;   // capital_inicial del estado (300 por defecto)
+
+function setChartMode(m) {
+  chartMode = m;
+  document.getElementById("tabEq").classList.toggle("active", m === "equity");
+  document.getElementById("tabPnl").classList.toggle("active", m === "pnl");
+  renderChart(currentCurve);
+}
+
+function renderChart(pts) {
+  const svg = document.getElementById("mainSvg");
+  const W = 760, H = 240, pl = 18, pr = 64, pt = 18, pb = 26;
+  const pw = W - pl - pr, ph = H - pt - pb;
+  const vals = pts.map(p => chartMode === "equity" ? p.v : p.v - CAP0);
+  const base = chartMode === "equity" ? CAP0 : 0;
+  let ymin = Math.min(...vals, base), ymax = Math.max(...vals, base);
+  const pad = Math.max(10, (ymax - ymin) * 0.14);
+  ymin -= pad; ymax += pad;
+  const sx = i => pl + (i / Math.max(1, pts.length - 1)) * pw;
+  const sy = v => pt + (1 - (v - ymin) / Math.max(1e-6, ymax - ymin)) * ph;
+
+  let out = `<defs>
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>`;
+
+  for (let k = 0; k < 5; k++) {
+    const v = ymin + k * (ymax - ymin) / 4;
+    const y = sy(v);
+    out += `<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2,4"/>`;
+    out += `<text x="${W-pr+8}" y="${(y+3.5).toFixed(1)}" font-size="10" fill="#94a3b8" font-family="var(--mono)">${v.toFixed(0)}€</text>`;
+  }
+
+  const yBase = sy(base);
+  out += `<line x1="${pl}" y1="${yBase.toFixed(1)}" x2="${W-pr}" y2="${yBase.toFixed(1)}" stroke="#f59e0b" stroke-dasharray="4,4" stroke-opacity="0.55"/>`;
+
+  const pathD = pts.map((p, i) => (i ? "L" : "M") + `${sx(i).toFixed(1)},${sy(vals[i]).toFixed(1)}`).join(" ");
+  const areaD = pathD + ` L${sx(pts.length-1).toFixed(1)},${(H-pb).toFixed(1)} L${pl},${(H-pb).toFixed(1)} Z`;
+  out += `<path d="${areaD}" fill="url(#areaGrad)"/>`;
+  out += `<path d="${pathD}" fill="none" stroke="#f59e0b" stroke-width="2.2"/>`;
+
+  const step = Math.max(1, Math.floor(pts.length / 6));
+  pts.forEach((p, i) => {
+    const x = sx(i), y = sy(vals[i]);
+    if (i % step === 0 || i === pts.length - 1) {
+      out += `<text x="${x.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#64748b" font-family="var(--mono)">${p.d}</text>`;
+    }
+    out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#0b0a12" stroke="#f59e0b" stroke-width="1.8" class="pt-node" data-i="${i}" style="cursor:pointer"/>`;
+  });
+
+  // Current value pill on right axis
+  const lastV = vals[vals.length - 1], ly = sy(lastV);
+  out += `<rect x="${W-pr+4}" y="${(ly-10).toFixed(1)}" width="56" height="20" rx="5" fill="#f59e0b"/>`;
+  out += `<text x="${W-pr+32}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0b0a12" font-family="var(--mono)">${lastV.toFixed(0)}€</text>`;
+
+  svg.innerHTML = out;
+  const tt = document.getElementById("tooltip");
+  svg.querySelectorAll(".pt-node").forEach(el => {
+    el.addEventListener("mouseenter", ev => {
+      const idx = +el.dataset.i;
+      const p = pts[idx], pnl = p.v - CAP0;
+      tt.innerHTML = `<div class="t-date">${p.d}</div><div class="t-val">Equity: ${p.v.toFixed(2)} €</div><div class="t-pnl ${pnl<0?'neg':''}">PnL: ${pnl>=0?'+':''}${pnl.toFixed(2)} €</div>`;
+      tt.style.display = "block";
+      const rect = document.getElementById("chartStage").getBoundingClientRect();
+      const cx = ev.clientX - rect.left, cy = ev.clientY - rect.top;
+      tt.style.left = Math.min(rect.width - 148, Math.max(8, cx + 12)) + "px";
+      tt.style.top = Math.max(8, cy - 48) + "px";
+    });
+    el.addEventListener("mouseleave", () => tt.style.display = "none");
+  });
+}
+
+function drawSpark(id, arr, color) {
+  const svg = document.getElementById(id);
+  if (!svg || arr.length < 2) return;
+  const mn = Math.min(...arr), mx = Math.max(...arr);
+  const d = arr.map((v, i) => (i ? "L" : "M") + `${(i/(arr.length-1)*88+1).toFixed(1)},${(30-(v-mn)/Math.max(1e-6,mx-mn)*26-2).toFixed(1)}`).join(" ");
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.8"/>`;
+}
+
+function setRegime(sym, reg) {
+  const el = document.getElementById("reg-" + sym);
+  if (!el) return;
+  el.textContent = reg === 1 ? "EMA200d ↑" : reg === -1 ? "EMA200d ↓" : "EMA200d —";
+  el.className = "reg-tag " + (reg === 1 ? "reg-bull" : reg === -1 ? "reg-bear" : "");
+  el.title = "Cierre diario de ayer frente a EMA200 diaria (regla del bot: solo largos si ↑, cortos si ↓)";
+}
+
+async function fetchRegimes() {
+  for (const sym of SYMBOLS) {
+    try {
+      const r = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=1d&limit=600`);
+      if (!r.ok) continue;
+      const k = await r.json();
+      const closes = k.filter(x => x[6] < Date.now()).map(x => parseFloat(x[4]));   // solo días cerrados
+      if (closes.length < 200) { setRegime(sym, 0); continue; }
+      const a = 2 / 201; let ema = closes[0];
+      closes.forEach((c, i) => { if (i) ema = a * c + (1 - a) * ema; });
+      const last = closes[closes.length - 1];
+      setRegime(sym, last > ema ? 1 : last < ema ? -1 : 0);
+    } catch (_) {}
+  }
+}
+
+function updateCountdown() {
+  const now = new Date();
+  const h = now.getUTCHours(), m = now.getUTCMinutes(), s = now.getUTCSeconds();
+  const nextH = Math.floor(h / 4) * 4 + 4;
+  const remSec = (nextH - h) * 3600 - m * 60 - s;
+  const rh = Math.floor(remSec / 3600), rm = Math.floor((remSec % 3600) / 60), rs = remSec % 60;
+  document.getElementById("countdown").textContent = `${String(rh).padStart(2,"0")}h ${String(rm).padStart(2,"0")}m ${String(rs).padStart(2,"0")}s`;
+  const pct = ((14400 - remSec) / 14400) * 100;
+  document.getElementById("candleProg").style.width = `${Math.min(100, Math.max(2, pct)).toFixed(1)}%`;
+}
+
+async function fetchLiveMarket() {
+  try {
+    const r = await fetch("https://data-api.binance.vision/api/v3/ticker/price?symbols=" + encodeURIComponent(JSON.stringify(SYMBOLS)));
+    if (r.ok) {
+      const list = await r.json();
+      list.forEach(item => {
+        const px = parseFloat(item.price);
+        livePrices[item.symbol] = px;
+        const fmt = px >= 1000 ? px.toLocaleString("en-US", { maximumFractionDigits: 1 }) : px.toFixed(2);
+        const tEl = document.getElementById("t-" + item.symbol);
+        const pEl = document.getElementById("p-" + item.symbol);
+        if (tEl) tEl.textContent = fmt;
+        if (pEl) pEl.textContent = "$" + fmt;
+      });
+    }
+    for (const sym of SYMBOLS) {
+      const kr = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=4h&limit=20`);
+      if (kr.ok) {
+        const klines = await kr.json();
+        const closes = klines.map(k => parseFloat(k[4]));
+        const col = closes[closes.length-1] >= closes[0] ? "#10b981" : "#ef4444";
+        drawSpark("sp-" + sym, closes, col);
+      }
+    }
+  } catch (e) {
+    // Fallback sparklines si estamos offline
+    drawSpark("sp-BTCUSDT", [45800,46100,45900,46400,46300,46789], "#10b981");
+    drawSpark("sp-ETHUSDT", [1480,1470,1462,1455,1460,1446], "#ef4444");
+    drawSpark("sp-SOLUSDT", [56.2,56.8,56.5,57.1,56.9,57.06], "#10b981");
+  }
+}
+
+// Esquema real de bot_testnet.py: estado_bot.json (estado_inicial) y COLUMNAS_TRADES de paper_trades.csv
+function setKV(id, alerta, txtAlerta) {
+  const el = document.getElementById(id);
+  el.textContent = alerta ? txtAlerta : "ACTIVO · OK";
+  el.style.color = alerta ? "var(--red)" : "var(--green)";
+}
+function parseCSV(txt) {
+  const lines = txt.replace(/^\uFEFF/, "").trim().split(/\r?\n/).filter(Boolean);
+  if (lines.length < 2) return [];
+  const split = l => (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(x => x.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"'));
+  const head = split(lines[0]).map(h => h.trim());
+  return lines.slice(1).map(l => { const c = split(l), o = {}; head.forEach((h, i) => o[h] = (c[i] ?? "").trim()); return o; });
+}
+const num = (v, d = 0) => { const x = parseFloat(v); return Number.isFinite(x) ? x : d; };
+
+async function loadBotState() {
+  let state = null;
+  for (const url of ["data/estado_bot.json", "../estado_bot.json"]) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (r.ok) { state = await r.json(); break; }
+    } catch (_) {}
+  }
+  if (!state) return;   // modo standalone: se queda la vista de referencia
+
+  CAP0 = num(state.capital_inicial, 300);
+  const cap = num(state.capital, CAP0);
+  const pico = Math.max(num(state.pico_capital, cap), cap);
+  const dd = pico > 0 ? ((cap - pico) / pico) * 100 : 0;
+  const pnl = cap - CAP0;
+  const sg = pnl >= 0 ? "+" : "";
+  document.getElementById("k-equity").textContent = `${cap.toFixed(2)} €`;
+  document.getElementById("k-equity").className = "hk-val " + (pnl >= 0 ? "green" : "red");
+  document.getElementById("k-eq-sub").textContent = `Inicio: ${CAP0.toFixed(2)} € · Pico: ${pico.toFixed(2)} €`;
+  document.getElementById("sb-cap").textContent = `${cap.toFixed(2)} €`;
+  document.getElementById("k-pnl").textContent = `${sg}${pnl.toFixed(2)} €`;
+  document.getElementById("k-pnl").className = "hk-val " + (pnl >= 0 ? "green" : "red");
+  document.getElementById("sb-earned").textContent = `${sg}${pnl.toFixed(2)} €`;
+  document.getElementById("sb-earned").className = "sb-val " + (pnl >= 0 ? "green" : "");
+  document.getElementById("k-pnl-pct").textContent = `${sg}${(CAP0 ? 100 * pnl / CAP0 : 0).toFixed(2)} %`;
+  document.getElementById("k-dd").textContent = `${dd.toFixed(1)} % (actual)`;
+  setKV("sb-kill", !!state.kill_switch_dia, "DISPARADO · sin entradas hoy");
+  setKV("sb-stop", !!state.parada_global, "DISPARADA · bot parado");
+  if (state.ultima_vela_utc) document.getElementById("lastCandle").textContent = "Última vela: " + String(state.ultima_vela_utc).slice(0, 16).replace("T", " ") + " UTC";
+  if (state.fuente_velas) document.getElementById("dataSource").textContent = state.fuente_velas;
+  // Régimen EMA200d: si algún día el bot lo guarda en el estado, manda sobre el cálculo del navegador
+  if (state.regimen_ema200d && typeof state.regimen_ema200d === "object") {
+    Object.entries(state.regimen_ema200d).forEach(([s, v]) => setRegime(s, Number(v)));
+  }
+
+  // Posiciones abiertas (dict símbolo → pos, direccion 1/−1)
+  const entries = Object.entries(state.posiciones || {}).filter(([, v]) => v);
+  const box = document.getElementById("openPositions");
+  SYMBOLS.forEach(s => { const el = document.getElementById("pos-" + s); if (el) el.textContent = "Sin posición abierta"; });
+  if (entries.length) {
+    box.innerHTML = entries.map(([sym, p]) => {
+      const dirN = Number(p.direccion) === -1 ? -1 : 1;
+      const ent = num(p.precio_entrada), qty = num(p.cantidad), stop = num(p.stop);
+      const px = livePrices[sym] || ent;
+      const dir = dirN === 1 ? "LARGO" : "CORTO";
+      const upnl = (px - ent) * qty * dirN;
+      const posEl = document.getElementById("pos-" + sym);
+      if (posEl) posEl.textContent = `${dir} ${qty} · Stop ${stop}`;
+      return `<div class="pos-item">
+        <div class="pos-top"><span>${sym} · ${dir}</span><span style="color:${upnl>=0?'var(--green)':'var(--red)'}">${upnl>=0?'+':''}${upnl.toFixed(2)} €</span></div>
+        <div style="color:var(--muted)">${qty} @ ${ent} · Stop ${stop}${p.stop !== p.stop_inicial ? " (trailing)" : ""}</div>
+        <div style="color:var(--muted)">Riesgo inicial ${num(p.riesgo_eur).toFixed(2)} € · ${String(p.senal_utc || "").slice(0, 16).replace("T", " ")}</div>
+      </div>`;
+    }).join("");
+  } else {
+    box.innerHTML = `<div class="pos-item" style="color:var(--muted);text-align:center">0 posiciones abiertas (esperando señal 4h)</div>`;
+  }
+
+  // paper_trades.csv: se lee por nombre de cabecera (COLUMNAS_TRADES)
+  for (const url of ["data/paper_trades.csv", "../resultados/paper_trades.csv"]) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) continue;
+      const rows = parseCSV(await r.text());
+      if (!rows.length) break;
+      const pnls = rows.map(t => num(t.pnl_neto));
+      const wins = pnls.filter(v => v > 0).length;
+      const gan = pnls.filter(v => v > 0).reduce((a, b) => a + b, 0);
+      const per = -pnls.filter(v => v < 0).reduce((a, b) => a + b, 0);
+      const pf = per > 0 ? (gan / per).toFixed(2) : (gan > 0 ? "∞" : "—");
+      document.getElementById("k-ops").textContent = `${rows.length} operaciones · ${wins} ganadoras`;
+      document.getElementById("k-wr").textContent = `${(100 * wins / rows.length).toFixed(1)} %`;
+      document.getElementById("k-pf").textContent = pf;
+      document.getElementById("chartTag").textContent = "Curva real Testnet";
+      // Curva: capital_tras (lo que escribe el bot); si falta, acumulado de pnl_neto
+      let eq = CAP0, maxEq = CAP0, maxDD = 0;
+      currentCurve = [{ d: "Inicio", v: CAP0 }];
+      rows.forEach(t => {
+        eq = t.capital_tras !== "" && Number.isFinite(parseFloat(t.capital_tras)) ? parseFloat(t.capital_tras) : eq + num(t.pnl_neto);
+        maxEq = Math.max(maxEq, eq); maxDD = Math.min(maxDD, (eq - maxEq) / maxEq * 100);
+        currentCurve.push({ d: String(t.salida_utc || "").slice(5, 10), v: eq });
+      });
+      maxDD = Math.min(maxDD, dd);
+      document.getElementById("k-dd").textContent = `${maxDD.toFixed(1)} %`;
+      const body = document.getElementById("tradesBody");
+      body.innerHTML = rows.slice(-8).reverse().map(t => {
+        const neto = num(t.pnl_neto), rVal = num(t.R);
+        return `<tr title="${t.motivo_salida || ""} · ${t.modo || ""}"><td>${String(t.salida_utc || "").slice(5, 16)}</td><td>${(t.simbolo || "").replace("USDT", "")}</td><td>${t.direccion || ""}</td><td class="right">${rVal.toFixed(2)}R</td><td class="right" style="color:${neto>=0?'var(--green)':'var(--red)'}">${neto>=0?'+':''}${neto.toFixed(2)}</td></tr>`;
+      }).join("");
+      renderChart(currentCurve);
+      break;
+    } catch (_) {}
+  }
+}
+
+function refreshAll() {
+  fetchLiveMarket();
+  loadBotState();
+  fetchRegimes();
+}
+
+renderChart(currentCurve);
+drawSpark("sp-BTCUSDT", [45800,46100,45900,46400,46300,46789], "#10b981");
+drawSpark("sp-ETHUSDT", [1480,1470,1462,1455,1460,1446], "#ef4444");
+drawSpark("sp-SOLUSDT", [56.2,56.8,56.5,57.1,56.9,57.06], "#10b981");
+updateCountdown();
+setInterval(updateCountdown, 1000);
+refreshAll();
+setInterval(fetchLiveMarket, 15000);
+</script>
+</body>
+</html>
