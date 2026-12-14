@@ -56,6 +56,8 @@ from backtest import Config, Riesgo, _redondear_cantidad, atr_wilder, calcular_s
 BASE = Path(__file__).resolve().parent
 RUTA_ESTADO = BASE / "estado_bot.json"
 RUTA_TRADES = BASE / "resultados" / "paper_trades.csv"
+RUTA_AGENTES = BASE / "resultados" / "agents_log.json"
+MAX_LINEAS_AGENTES = 300          # agents_log.json guarda solo las últimas 300 líneas
 DIR_DASHBOARD = BASE / "dashboard" / "data"
 
 # ============================================================================ seguridad
@@ -470,6 +472,115 @@ class Notificador:
             log.warning("Telegram falló (%s); el ciclo sigue", e)
 
 
+# ============================================================================ registro de agentes (dashboard)
+def pipeline_inicial() -> dict:
+    return {"scout": {"total": 0, "ultimo": ""}, "filter": {"pasan": 0, "descartados": 0, "ultimo": ""},
+            "analyst": {"total": 0, "ultimo": ""}, "executor": {"entradas": 0, "cierres": 0, "ultimo": "sin órdenes"},
+            "risk": {"total": 0, "ultimo": ""}, "logger": {"lineas": 0, "ultimo": ""}}
+
+
+class RegistroAgentes:
+    """Bitácora de los 6 módulos del pipeline (SCOUT, FILTER, ANALYST, EXECUTOR, RISK, LOGGER).
+
+    ``lineas`` son las entradas nuevas de esta ejecución (van a ``agents_log.json``) y ``pipeline``
+    los contadores acumulados con la última actividad de cada módulo (van a ``estado_bot.json``).
+    """
+
+    def __init__(self, pipeline: dict | None = None):
+        self.pipeline = pipeline_inicial()
+        for k, v in (pipeline or {}).items():
+            if k in self.pipeline and isinstance(v, dict):
+                self.pipeline[k].update(v)
+        self.lineas: list[dict] = []
+
+    def __call__(self, agente: str, t, simbolo: str, texto: str, **contadores) -> None:
+        ts = pd.Timestamp(t).strftime("%Y-%m-%d %H:%M:%S")
+        self.lineas.append({"ts": ts, "agente": agente, "simbolo": simbolo, "texto": texto})
+        p = self.pipeline[agente.lower()]
+        for k, n in contadores.items():
+            p[k] = p.get(k, 0) + n
+        p["ultimo"] = f"{ts[11:16]} {texto}"
+        self.pipeline["logger"]["lineas"] += 1
+
+
+def guardar_agentes(reg: RegistroAgentes, ruta: Path = RUTA_AGENTES) -> None:
+    """Añade las líneas nuevas a ``agents_log.json`` conservando solo las últimas 300."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    previas = []
+    if ruta.exists():
+        try:
+            previas = json.loads(ruta.read_text(encoding="utf-8"))
+        except ValueError:
+            log.warning("%s ilegible: se empieza de cero", ruta.name)
+    tmp = ruta.with_suffix(".tmp")
+    tmp.write_text(json.dumps((previas + reg.lineas)[-MAX_LINEAS_AGENTES:], indent=1, ensure_ascii=False),
+                   encoding="utf-8")
+    tmp.replace(ruta)
+
+
+def _corto(simbolo: str) -> str:
+    return simbolo.replace("USDT", "")
+
+
+def motivo_filtro(fila) -> tuple[bool, str]:
+    """(pasa, explicación) de los filtros de entrada en una vela ya calculada."""
+    senal = int(fila.get("senal", 0) or 0)
+    if senal != 0:
+        return True, f"pasa · ruptura {'alcista' if senal == 1 else 'bajista'} con volumen, ATR y EMA200d a favor"
+    reg = fila.get("regimen", 0)
+    reg = 0 if reg is None or pd.isna(reg) else int(reg)
+    txt_reg = {1: "EMA200d alcista", -1: "EMA200d bajista", 0: "EMA200d sin dato"}[reg]
+    c, sup, inf = fila.get("close"), fila.get("canal_sup"), fila.get("canal_inf")
+    if any(x is None or pd.isna(x) for x in (c, sup, inf)) or pd.isna(fila.get("atr", float("nan"))):
+        return False, "descarta · sin datos suficientes"
+    d = 1 if c > sup else -1 if c < inf else 0
+    if d == 0:
+        return False, f"descarta · sin ruptura Donchian · {txt_reg}"
+    if reg != d:
+        return False, f"descarta · ruptura {'alcista' if d == 1 else 'bajista'} pero {txt_reg}"
+    if not bool(fila.get("vol_ok", True)):
+        return False, "descarta · volumen insuficiente (< 1,5× media 20)"
+    if not bool(fila.get("atr_ok", True)):
+        return False, "descarta · ATR insuficiente (< media de 100 velas)"
+    return False, f"descarta · {txt_reg}"
+
+
+def registrar_scout_filter(reg: RegistroAgentes, t, simbolos: list, senales: dict, ocupados) -> None:
+    """SCOUT (cierres de la vela) y FILTER (pasa o por qué se descarta cada símbolo)."""
+    cierres = ", ".join(f"{_corto(s)} {float(senales[s].loc[t, 'close']):g}"
+                        for s in simbolos if t in senales[s].index)
+    reg("SCOUT", t, "ALL", f"vela 4h {pd.Timestamp(t):%d/%m %H:%M} UTC descargada · cierres {cierres}",
+        total=len(simbolos))
+    pasan, descartes = [], []
+    for s in simbolos:
+        if t not in senales[s].index:
+            continue
+        if s in ocupados:
+            reg("FILTER", t, s, f"{_corto(s)} con posición abierta: no busca entrada")
+            continue
+        ok, txt = motivo_filtro(senales[s].loc[t])
+        reg("FILTER", t, s, f"{_corto(s)} {txt}", **({"pasan": 1} if ok else {"descartados": 1}))
+        (pasan if ok else descartes).append((s, txt))
+    hh = f"{pd.Timestamp(t):%H:%M}"
+    if pasan:
+        reg.pipeline["filter"]["ultimo"] = f"{hh} pasan {'/'.join(_corto(s) for s, _ in pasan)}"
+    elif descartes:
+        motivos = {txt.split(" · ", 1)[-1] for _, txt in descartes}
+        reg.pipeline["filter"]["ultimo"] = (f"{hh} descarta {'/'.join(_corto(s) for s, _ in descartes)}"
+                                            + (f" · {motivos.pop()}" if len(motivos) == 1 else ""))
+
+
+def registrar_analyst(reg: RegistroAgentes, t, candidatos: list, descartados: list) -> None:
+    if not candidatos:
+        reg("ANALYST", t, "ALL", "sin candidatos")
+        return
+    orden = ", ".join(f"{_corto(c.simbolo)} {'largo' if c.direccion == 1 else 'corto'} (fuerza {c.fuerza:.2f})"
+                      for c in sorted(candidatos, key=lambda c: c.fuerza, reverse=True))
+    reg("ANALYST", t, "ALL", f"candidatos por fuerza relativa: {orden}", total=len(candidatos))
+    for c in descartados:
+        reg("RISK", t, c.simbolo, f"veto {_corto(c.simbolo)}: tope de 1 posición por dirección", total=1)
+
+
 # ============================================================================ lógica de la estrategia
 @dataclass
 class Candidato:
@@ -487,6 +598,9 @@ def preparar_senales(df4h: pd.DataFrame, df1d: pd.DataFrame) -> pd.DataFrame:
     out = calcular_senales(velas, CFG, diario=diario_para_regimen(df1d[["open", "high", "low", "close", "volume"]]))
     out["canal_sup"] = velas["high"].rolling(CFG.donchian).max().shift(1)
     out["canal_inf"] = velas["low"].rolling(CFG.donchian).min().shift(1)
+    vol_media = velas["volume"].rolling(CFG.vol_period).mean().shift(1)
+    out["vol_ok"] = velas["volume"] >= CFG.vol_mult * vol_media           # solo para explicar descartes
+    out["atr_ok"] = out["atr"] >= out["atr"].rolling(CFG.atr_regimen).mean()
     return out
 
 
@@ -722,7 +836,7 @@ def cierre_emergencia(estado: dict, ej, simbolo: str, pos: dict, ahora: int, avi
 
 
 def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, forzar: bool = False,
-                   avisar=None, ruta_trades: Path = RUTA_TRADES) -> dict:
+                   avisar=None, ruta_trades: Path = RUTA_TRADES, registro: RegistroAgentes | None = None) -> dict:
     """Un ciclo completo sobre la última vela 4h cerrada. Devuelve un resumen (y muta ``estado``).
 
     velas: {símbolo: (df4h_cerrado, df1d_cerrado)} ya sin la vela en curso.
@@ -740,6 +854,8 @@ def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, for
         resumen["motivo"] = f"vela {vela_iso} ya procesada"
         return resumen
     senales = {s: preparar_senales(velas[s][0].loc[:ultima], velas[s][1]) for s in simbolos}
+    reg = registro if registro is not None else RegistroAgentes(estado.get("pipeline"))
+    t_reg = ultima
 
     # --- 1) Sincronizar con el exchange y registrar cierres ocurridos fuera de ciclo
     reales = ej.posiciones(simbolos, estado)
@@ -753,6 +869,9 @@ def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, for
         res = ej.resultado_cierre(s, pos)
         motivo = "stop_inicial" if pos["stop"] == pos["stop_inicial"] else "trailing_stop"
         registrar_cierre(estado, s, pos, res, motivo, ej.modo, avisar, ruta_trades)
+        reg("RISK", t_reg, s, f"{_corto(s)}: saltó el {motivo.replace('_', ' ')} en el exchange", total=1)
+        reg("EXECUTOR", t_reg, s, f"cierre {_corto(s)} {'largo' if pos['direccion'] == 1 else 'corto'} "
+            f"a {res['precio_salida']:g} ({res['pnl_neto']:+.2f} USDT)", cierres=1)
         del estado["posiciones"][s]
         resumen["cierres"].append(s)
     nuevo_dia(estado, pd.Timestamp(ahora, unit="ms", tz="UTC").strftime("%Y-%m-%d"))
@@ -773,6 +892,7 @@ def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, for
                 pos["stop"] = nuevo
                 resumen["stops_movidos"].append((s, antes, nuevo))
                 avisar(f"🔁 {s}: trailing stop {antes:g} → {nuevo:g}")
+                reg("RISK", t_reg, s, f"{_corto(s)}: trailing stop {antes:g} → {nuevo:g}", total=1)
             else:
                 cierre_emergencia(estado, ej, s, pos, ahora, avisar, ruta_trades)
         elif sin_stop:
@@ -781,9 +901,13 @@ def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, for
                 cierre_emergencia(estado, ej, s, pos, ahora, avisar, ruta_trades)
 
     # --- 3) Entradas nuevas
+    registrar_scout_filter(reg, t_reg, simbolos, senales, set(estado["posiciones"]) | set(huerfanas))
     if estado["parada_global"] or estado["kill_switch_dia"]:
         resumen["motivo"] = "parada global" if estado["parada_global"] else "kill-switch diario"
+        reg("RISK", t_reg, "ALL", f"{resumen['motivo']} activo: sin entradas nuevas", total=1)
+        reg("ANALYST", t_reg, "ALL", "sin análisis: entradas bloqueadas por RISK")
     else:
+        reg("RISK", t_reg, "ALL", f"kill-switch OK · parada OK · {len(estado['posiciones'])} stops vigilados")
         candidatos = []
         for s in simbolos:
             if s in estado["posiciones"] or s in huerfanas:
@@ -798,6 +922,7 @@ def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, for
             d = 1 if q > 0 else -1
             por_dir[d] = por_dir.get(d, 0) + 1
         elegidos, descartados = priorizar(candidatos, por_dir, RIESGO.max_pos_misma_dir)
+        registrar_analyst(reg, t_reg, candidatos, descartados)
         resumen["descartadas"] = [(c.simbolo, "misma_direccion") for c in descartados]
         for c in elegidos:
             f = filtros[c.simbolo]
@@ -806,6 +931,7 @@ def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, for
             cantidad, motivo = tamano_posicion(estado["capital"], c.atr, c.cierre, nocional, f)
             if cantidad <= 0:
                 resumen["descartadas"].append((c.simbolo, motivo))
+                reg("RISK", t_reg, c.simbolo, f"veto {_corto(c.simbolo)}: {motivo.replace('_', ' ')}", total=1)
                 continue
             r = ej.abrir(c.simbolo, c.direccion, formato_num(cantidad, f["step_size"]), c.cierre)
             precio = r["precio"]
@@ -820,6 +946,8 @@ def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, for
             estado["posiciones"][c.simbolo] = pos
             resumen["entradas"].append((c.simbolo, c.direccion, pos["cantidad"], precio, stop))
             txt_dir = "LARGO" if c.direccion == 1 else "CORTO"
+            reg("EXECUTOR", t_reg, c.simbolo, f"abre {txt_dir.lower()} {_corto(c.simbolo)} {pos['cantidad']:g} "
+                f"a {precio:g} · stop {stop:g}", entradas=1)
             if proteger(ej, c.simbolo, pos, stop, f, avisar):
                 avisar(f"🚀 ENTRADA {txt_dir} {c.simbolo}: {pos['cantidad']:g} a {precio:g}, stop {stop:g} "
                        f"(riesgo {pos['riesgo_eur']:.2f} USDT, fuerza {c.fuerza:.2f}).")
@@ -828,6 +956,11 @@ def ejecutar_ciclo(estado: dict, ej, velas: dict, filtros: dict, ahora: int, for
 
     estado["ultima_vela_utc"] = vela_iso
     estado["actualizado_utc"] = iso(ahora)
+    reg("LOGGER", t_reg, "ALL", f"ciclo guardado · capital {estado['capital']:.2f} USDT · "
+        f"{len(estado['posiciones'])} abiertas")
+    estado["pipeline"] = reg.pipeline
+    estado.setdefault("comisiones_totales", 0.0)
+    estado.setdefault("slippage_total", 0.0)
     resumen["procesada"] = True
     resumen["senales"] = {s: int(senales[s]["senal"].iloc[-1]) for s in simbolos}
     resumen["diagnostico"] = {s: diagnostico(senales[s]) for s in simbolos}
@@ -898,6 +1031,8 @@ def cerrar_simulado(estado: dict, simbolo: str, pos: dict, precio_ref: float, t_
     bruto = pos["cantidad"] * (precio - pos["precio_entrada"]) * d
     com_salida = pos["cantidad"] * precio * COMISION_TAKER
     neto = bruto - com_salida - pos.get("comision_entrada", 0.0)
+    estado["comisiones_totales"] = estado.get("comisiones_totales", 0.0) + com_salida
+    estado["slippage_total"] = estado.get("slippage_total", 0.0) + pos["cantidad"] * precio_ref * SLIPPAGE
     registrar_cierre(estado, simbolo, pos, {"pnl_neto": neto, "pnl_capital": bruto - com_salida,
                                             "precio_salida": precio, "t_ms": t_ms},
                      motivo, "paper-local", avisar, ruta_trades)
@@ -905,7 +1040,8 @@ def cerrar_simulado(estado: dict, simbolo: str, pos: dict, precio_ref: float, t_
 
 
 def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, avisar=None,
-                         ruta_trades: Path = RUTA_TRADES) -> dict:
+                         ruta_trades: Path = RUTA_TRADES, registro: RegistroAgentes | None = None,
+                         forzar: bool = False) -> dict:
     """Paper trading local: procesa EN ORDEN cada vela 4h cerrada pendiente. Muta ``estado``.
 
     Por cada vela t (mismo orden que ``backtest.simular``):
@@ -915,6 +1051,9 @@ def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, a
       4) señales al cierre de t → entrada virtual al cierre de t (≈ apertura de t+1) con slippage
          0,05 % y comisión 0,05 %, máx. 1 posición por dirección (prioridad por fuerza) y tope x5.
     No hay órdenes ni claves: todo es aritmética sobre velas públicas ya cerradas.
+
+    ``forzar`` sin velas nuevas: repasa la última vela SOLO para el registro de agentes (no opera
+    ni toca capital ni posiciones; ``resumen["solo_registro"]``).
     """
     avisar = avisar or (lambda txt: log.info("AVISO: %s", txt))
     simbolos = list(velas)
@@ -927,11 +1066,29 @@ def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, a
     for s in simbolos[1:]:
         indice = indice.intersection(velas[s][0].loc[:ultima].index)
     pendientes = velas_pendientes(estado, indice)
+    reg = registro if registro is not None else RegistroAgentes(estado.get("pipeline"))
     if not pendientes:
         resumen["motivo"] = f"vela {ultima.isoformat()} ya procesada (sin velas 4h nuevas)"
+        if forzar and len(indice):
+            t = indice[-1]
+            senales = {s: preparar_senales(velas[s][0].loc[:ultima], velas[s][1]) for s in simbolos}
+            registrar_scout_filter(reg, t, simbolos, senales, set(estado["posiciones"]))
+            cands = [c for s in simbolos if s not in estado["posiciones"]
+                     for c in [candidato_de(s, senales[s].loc[:t])] if c is not None]
+            registrar_analyst(reg, t, cands, [])
+            reg("RISK", t, "ALL", f"kill-switch {'ACTIVO' if estado['kill_switch_dia'] else 'OK'} · "
+                f"parada {'ACTIVA' if estado['parada_global'] else 'OK'} (repaso --forzar, sin operar)")
+            reg("LOGGER", t, "ALL", f"repaso --forzar guardado · capital {estado['capital']:.2f} USDT · "
+                f"{len(estado['posiciones'])} abiertas")
+            estado["pipeline"] = reg.pipeline
+            estado.setdefault("comisiones_totales", 0.0)
+            estado.setdefault("slippage_total", 0.0)
+            resumen["solo_registro"] = True
         return resumen
 
     senales = {s: preparar_senales(velas[s][0].loc[:ultima], velas[s][1]) for s in simbolos}
+    estado.setdefault("comisiones_totales", 0.0)
+    estado.setdefault("slippage_total", 0.0)
 
     for t in pendientes:
         t_ms = _ms(t)
@@ -946,6 +1103,9 @@ def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, a
                 continue
             motivo = "stop_inicial" if pos["stop"] == pos["stop_inicial"] else "trailing_stop"
             neto = cerrar_simulado(estado, s, pos, ref, t_ms, motivo, avisar, ruta_trades)
+            reg("RISK", t, s, f"{_corto(s)}: salta el {motivo.replace('_', ' ')} en {pos['stop']:g}", total=1)
+            reg("EXECUTOR", t, s, f"cierra {'largo' if pos['direccion'] == 1 else 'corto'} {_corto(s)} "
+                f"{pos['cantidad']:g} a ~{ref:g} ({neto:+.2f} USDT)", cierres=1)
             del estado["posiciones"][s]
             resumen["cierres"].append((s, t.isoformat(), motivo, round(neto, 4)))
 
@@ -957,12 +1117,19 @@ def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, a
             if mejora(nuevo, pos["stop"], pos["direccion"]):
                 resumen["stops_movidos"].append((s, pos["stop"], nuevo))
                 avisar(f"🔁 {s}: trailing stop {pos['stop']:g} → {nuevo:g} (vela {t.isoformat()})")
+                reg("RISK", t, s, f"{_corto(s)}: trailing stop {pos['stop']:g} → {nuevo:g}", total=1)
                 pos["stop"] = nuevo
+            else:
+                reg("RISK", t, s, f"{_corto(s)}: trailing comprobado, stop {pos['stop']:g} se mantiene")
 
         # --- entradas nuevas al cierre de t
+        registrar_scout_filter(reg, t, simbolos, senales, set(estado["posiciones"]))
         if estado["parada_global"] or estado["kill_switch_dia"]:
             resumen["motivo"] = "parada global" if estado["parada_global"] else "kill-switch diario"
+            reg("RISK", t, "ALL", f"{resumen['motivo']} activo: sin entradas nuevas", total=1)
+            reg("ANALYST", t, "ALL", "sin análisis: entradas bloqueadas por RISK")
         else:
+            reg("RISK", t, "ALL", f"kill-switch OK · parada OK · {len(estado['posiciones'])} stops vigilados")
             candidatos = []
             for s in simbolos:
                 if s in estado["posiciones"] or t not in senales[s].index:
@@ -974,6 +1141,7 @@ def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, a
             for p in estado["posiciones"].values():
                 por_dir[p["direccion"]] = por_dir.get(p["direccion"], 0) + 1
             elegidos, descartados = priorizar(candidatos, por_dir, RIESGO.max_pos_misma_dir)
+            registrar_analyst(reg, t, candidatos, descartados)
             resumen["descartadas"] += [(c.simbolo, "misma_direccion") for c in descartados]
             for c in elegidos:
                 f = filtros[c.simbolo]
@@ -982,6 +1150,7 @@ def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, a
                 cantidad, motivo = tamano_posicion(estado["capital"], c.atr, c.cierre, nocional, f)
                 if cantidad <= 0:
                     resumen["descartadas"].append((c.simbolo, motivo))
+                    reg("RISK", t, c.simbolo, f"veto {_corto(c.simbolo)}: {motivo.replace('_', ' ')}", total=1)
                     continue
                 precio = c.cierre * (1 + c.direccion * SLIPPAGE)
                 com = cantidad * precio * COMISION_TAKER
@@ -995,15 +1164,22 @@ def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, a
                        "comision_entrada": com, "fuerza": round(c.fuerza, 4)}
                 estado["posiciones"][c.simbolo] = pos
                 aplicar_pnl(estado, -com, avisar)   # la comisión de entrada se paga al abrir
+                estado["comisiones_totales"] += com
+                estado["slippage_total"] += cantidad * c.cierre * SLIPPAGE
                 resumen["entradas"].append((c.simbolo, c.direccion, cantidad, precio, stop))
+                reg("EXECUTOR", t, c.simbolo, f"abre {'largo' if c.direccion == 1 else 'corto'} {_corto(c.simbolo)} "
+                    f"{cantidad:g} a {precio:g} · stop {stop:g}", entradas=1)
                 avisar(f"🚀 ENTRADA {'LARGO' if c.direccion == 1 else 'CORTO'} {c.simbolo} (paper): "
                        f"{cantidad:g} a {precio:g}, stop {stop:g} (riesgo {pos['riesgo_eur']:.2f} USDT, "
                        f"fuerza {c.fuerza:.2f}, vela {t.isoformat()}).")
         resumen["velas_procesadas"].append(t.isoformat())
         estado["ultima_vela_utc"] = t.isoformat()
+        reg("LOGGER", t, "ALL", f"ciclo guardado · capital {estado['capital']:.2f} USDT · "
+            f"{len(estado['posiciones'])} abiertas")
 
     estado["modo"] = "paper-local"
     estado["actualizado_utc"] = iso(ahora)
+    estado["pipeline"] = reg.pipeline
     resumen["procesada"] = True
     resumen["senales"] = {s: int(senales[s]["senal"].iloc[-1]) for s in simbolos}
     resumen["diagnostico"] = {s: diagnostico(senales[s]) for s in simbolos}
@@ -1012,11 +1188,15 @@ def ejecutar_paper_local(estado: dict, velas: dict, filtros: dict, ahora: int, a
 
 
 def sincronizar_dashboard(ruta_estado: Path = RUTA_ESTADO, ruta_trades: Path = RUTA_TRADES,
-                          destino: Path = DIR_DASHBOARD) -> list[Path]:
-    """Copia ``estado_bot.json`` y ``paper_trades.csv`` (si existen) a ``dashboard/data/``."""
+                          destino: Path = DIR_DASHBOARD, ruta_agentes: Path | None = None) -> list[Path]:
+    """Copia ``estado_bot.json``, ``paper_trades.csv`` y ``agents_log.json`` (si existen) a ``dashboard/data/``.
+
+    Sin ``ruta_agentes`` se busca ``agents_log.json`` junto a ``paper_trades.csv``.
+    """
     destino.mkdir(parents=True, exist_ok=True)
+    ruta_agentes = ruta_agentes or ruta_trades.parent / "agents_log.json"
     copiados = []
-    for origen in (ruta_estado, ruta_trades):
+    for origen in (ruta_estado, ruta_trades, ruta_agentes):
         if origen.exists():
             copiados.append(Path(shutil.copy2(origen, destino / origen.name)))
     return copiados
@@ -1084,7 +1264,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--forzar", action="store_true", help="reprocesa la última vela (solo pruebas manuales)")
     args = ap.parse_args(argv)
     if args.paper_local:
-        return main_paper_local()
+        return main_paper_local(forzar=args.forzar)
 
     key = os.environ.get("BINANCE_TESTNET_API_KEY", "").strip()
     secret = os.environ.get("BINANCE_TESTNET_API_SECRET", "").strip()
@@ -1115,13 +1295,16 @@ def main(argv: list[str] | None = None) -> int:
             ej = EjecutorSimulado()
             filtros = datos.filtros(SIMBOLOS)
         # En dry-run siempre se calcula (no se guarda nada); en live se respeta la idempotencia.
+        registro = RegistroAgentes(estado.get("pipeline"))
         resumen = ejecutar_ciclo(estado, ej, velas, filtros, ahora, forzar=args.forzar or not live,
-                                 avisar=avisar)
+                                 avisar=avisar, registro=registro)
         estado["fuente_velas"] = datos.fuente_usada
         imprimir_resumen(resumen, estado, ej)
         if live and resumen["procesada"]:
             estado["modo"] = "live-testnet"
             guardar_estado(estado)
+            guardar_agentes(registro, RUTA_TRADES.parent / "agents_log.json")
+            sincronizar_dashboard(RUTA_ESTADO, RUTA_TRADES, DIR_DASHBOARD)
     except ErrorSeguridad:
         raise
     except Exception as e:  # noqa: BLE001
@@ -1140,7 +1323,7 @@ class ModoPaperLocal:
     acciones: list[str] = []
 
 
-def main_paper_local() -> int:
+def main_paper_local(forzar: bool = False) -> int:
     """--paper-local: velas públicas → simulación → estado + CSV → copia a dashboard/data/."""
     avisar = Notificador(os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID"),
                          titulo="Bot 4h paper local")
@@ -1155,10 +1338,13 @@ def main_paper_local() -> int:
         log.info("Velas de %s (última 4h cerrada: %s)", datos.fuente_usada,
                  min(v[0].index[-1] for v in velas.values()).isoformat())
         filtros = datos.filtros(SIMBOLOS)
-        resumen = ejecutar_paper_local(estado, velas, filtros, ahora, avisar=avisar, ruta_trades=RUTA_TRADES)
-        if resumen["procesada"]:
+        registro = RegistroAgentes(estado.get("pipeline"))
+        resumen = ejecutar_paper_local(estado, velas, filtros, ahora, avisar=avisar, ruta_trades=RUTA_TRADES,
+                                       registro=registro, forzar=forzar)
+        if resumen["procesada"] or resumen.get("solo_registro"):
             estado["fuente_velas"] = datos.fuente_usada
             guardar_estado(estado, RUTA_ESTADO)
+            guardar_agentes(registro, RUTA_TRADES.parent / "agents_log.json")
         imprimir_resumen(resumen, estado, ModoPaperLocal())
     except Exception:  # noqa: BLE001
         log.exception("Ciclo paper-local abortado (no se guardó nada nuevo)")
