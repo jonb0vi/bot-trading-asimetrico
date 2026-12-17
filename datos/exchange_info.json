@@ -1,0 +1,38 @@
+{
+  "ETHUSDT": {
+    "step_size": 0.001,
+    "min_qty": 0.001,
+    "min_notional": 20.0,
+    "contract_type": "PERPETUAL"
+  },
+  "SOLUSDT": {
+    "step_size": 0.01,
+    "min_qty": 0.01,
+    "min_notional": 5.0,
+    "contract_type": "PERPETUAL"
+  },
+  "BTCUSDT": {
+    "step_size": 0.001,
+    "min_qty": 0.001,
+    "min_notional": 50.0,
+    "contract_type": "PERPETUAL"
+  },
+  "LINKUSDT": {
+    "step_size": 0.01,
+    "min_qty": 0.01,
+    "min_notional": 20.0,
+    "contract_type": "PERPETUAL"
+  },
+  "BNBUSDT": {
+    "step_size": 0.01,
+    "min_qty": 0.01,
+    "min_notional": 5.0,
+    "contract_type": "PERPETUAL"
+  },
+  "AVAXUSDT": {
+    "step_size": 1.0,
+    "min_qty": 1.0,
+    "min_notional": 5.0,
+    "contract_type": "PERPETUAL"
+  }
+}

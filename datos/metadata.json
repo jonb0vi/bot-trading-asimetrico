@@ -1,0 +1,131 @@
+{
+  "fuente": "binance",
+  "inicio_utc": "2022-12-14",
+  "fin_utc": "2026-12-14",
+  "inicio_ms": 1670976000000,
+  "fin_ms": 1797206400000,
+  "descargado_utc": "2026-12-14 19:54",
+  "simbolos": [
+    "SOLUSDT",
+    "ETHUSDT"
+  ],
+  "intervalos": [
+    "1h",
+    "4h",
+    "1d"
+  ],
+  "verificacion": {
+    "velas": {
+      "SOLUSDT_1h": {
+        "velas_brutas": 35064,
+        "velas_limpias": 35064,
+        "velas_esperadas": 35064,
+        "duplicados_eliminados": 0,
+        "velas_faltantes": 0,
+        "hueco_maximo_velas": 0,
+        "filas_con_nulos": 0,
+        "velas_ohlc_incoherentes": 0,
+        "primera": "2022-12-14 00:00",
+        "ultima": "2026-12-13 23:00",
+        "cobertura_pct": 100.0,
+        "ok": true
+      },
+      "SOLUSDT_4h": {
+        "velas_brutas": 8766,
+        "velas_limpias": 8766,
+        "velas_esperadas": 8766,
+        "duplicados_eliminados": 0,
+        "velas_faltantes": 0,
+        "hueco_maximo_velas": 0,
+        "filas_con_nulos": 0,
+        "velas_ohlc_incoherentes": 0,
+        "primera": "2022-12-14 00:00",
+        "ultima": "2026-12-13 20:00",
+        "cobertura_pct": 100.0,
+        "ok": true
+      },
+      "SOLUSDT_1d": {
+        "velas_brutas": 1461,
+        "velas_limpias": 1461,
+        "velas_esperadas": 1461,
+        "duplicados_eliminados": 0,
+        "velas_faltantes": 0,
+        "hueco_maximo_velas": 0,
+        "filas_con_nulos": 0,
+        "velas_ohlc_incoherentes": 0,
+        "primera": "2022-12-14 00:00",
+        "ultima": "2026-12-13 00:00",
+        "cobertura_pct": 100.0,
+        "ok": true
+      },
+      "ETHUSDT_1h": {
+        "velas_brutas": 35064,
+        "velas_limpias": 35064,
+        "velas_esperadas": 35064,
+        "duplicados_eliminados": 0,
+        "velas_faltantes": 0,
+        "hueco_maximo_velas": 0,
+        "filas_con_nulos": 0,
+        "velas_ohlc_incoherentes": 0,
+        "primera": "2022-12-14 00:00",
+        "ultima": "2026-12-13 23:00",
+        "cobertura_pct": 100.0,
+        "ok": true
+      },
+      "ETHUSDT_4h": {
+        "velas_brutas": 8766,
+        "velas_limpias": 8766,
+        "velas_esperadas": 8766,
+        "duplicados_eliminados": 0,
+        "velas_faltantes": 0,
+        "hueco_maximo_velas": 0,
+        "filas_con_nulos": 0,
+        "velas_ohlc_incoherentes": 0,
+        "primera": "2022-12-14 00:00",
+        "ultima": "2026-12-13 20:00",
+        "cobertura_pct": 100.0,
+        "ok": true
+      },
+      "ETHUSDT_1d": {
+        "velas_brutas": 1461,
+        "velas_limpias": 1461,
+        "velas_esperadas": 1461,
+        "duplicados_eliminados": 0,
+        "velas_faltantes": 0,
+        "hueco_maximo_velas": 0,
+        "filas_con_nulos": 0,
+        "velas_ohlc_incoherentes": 0,
+        "primera": "2022-12-14 00:00",
+        "ultima": "2026-12-13 00:00",
+        "cobertura_pct": 100.0,
+        "ok": true
+      }
+    },
+    "funding": {
+      "SOLUSDT": {
+        "registros": 4383,
+        "duplicados_eliminados": 0,
+        "intervalo_mediano_h": 8.0,
+        "intervalo_maximo_h": 8.0,
+        "tasa_media_pct": 0.00288,
+        "tasa_min_pct": -0.92708,
+        "tasa_max_pct": 0.11926,
+        "primera": "2022-12-14 00:00:00",
+        "ultima": "2026-12-13 16:00:00",
+        "ok": true
+      },
+      "ETHUSDT": {
+        "registros": 4383,
+        "duplicados_eliminados": 0,
+        "intervalo_mediano_h": 8.0,
+        "intervalo_maximo_h": 8.0,
+        "tasa_media_pct": 0.00653,
+        "tasa_min_pct": -0.03653,
+        "tasa_max_pct": 0.10172,
+        "primera": "2022-12-14 00:00:00",
+        "ultima": "2026-12-13 16:00:00",
+        "ok": true
+      }
+    }
+  }
+}
