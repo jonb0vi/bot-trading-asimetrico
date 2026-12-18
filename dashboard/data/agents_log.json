@@ -796,5 +796,89 @@
   "agente": "LOGGER",
   "simbolo": "ALL",
   "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
+ },
+ {
+  "ts": "2026-12-17 20:00:00",
+  "agente": "SCOUT",
+  "simbolo": "ALL",
+  "texto": "vela 4h 17/12 20:00 UTC descargada · cierres BTC 44843.4, ETH 1437.69, SOL 56.11"
+ },
+ {
+  "ts": "2026-12-17 20:00:00",
+  "agente": "FILTER",
+  "simbolo": "BTCUSDT",
+  "texto": "BTC descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-17 20:00:00",
+  "agente": "FILTER",
+  "simbolo": "ETHUSDT",
+  "texto": "ETH descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-17 20:00:00",
+  "agente": "FILTER",
+  "simbolo": "SOLUSDT",
+  "texto": "SOL descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-17 20:00:00",
+  "agente": "RISK",
+  "simbolo": "ALL",
+  "texto": "kill-switch OK · parada OK · 0 stops vigilados"
+ },
+ {
+  "ts": "2026-12-17 20:00:00",
+  "agente": "ANALYST",
+  "simbolo": "ALL",
+  "texto": "sin candidatos"
+ },
+ {
+  "ts": "2026-12-17 20:00:00",
+  "agente": "LOGGER",
+  "simbolo": "ALL",
+  "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
+ },
+ {
+  "ts": "2026-12-18 00:00:00",
+  "agente": "SCOUT",
+  "simbolo": "ALL",
+  "texto": "vela 4h 18/12 00:00 UTC descargada · cierres BTC 44743.2, ETH 1428.54, SOL 55.55"
+ },
+ {
+  "ts": "2026-12-18 00:00:00",
+  "agente": "FILTER",
+  "simbolo": "BTCUSDT",
+  "texto": "BTC descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-18 00:00:00",
+  "agente": "FILTER",
+  "simbolo": "ETHUSDT",
+  "texto": "ETH descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-18 00:00:00",
+  "agente": "FILTER",
+  "simbolo": "SOLUSDT",
+  "texto": "SOL descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-18 00:00:00",
+  "agente": "RISK",
+  "simbolo": "ALL",
+  "texto": "kill-switch OK · parada OK · 0 stops vigilados"
+ },
+ {
+  "ts": "2026-12-18 00:00:00",
+  "agente": "ANALYST",
+  "simbolo": "ALL",
+  "texto": "sin candidatos"
+ },
+ {
+  "ts": "2026-12-18 00:00:00",
+  "agente": "LOGGER",
+  "simbolo": "ALL",
+  "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
  }
 ]
