@@ -1,0 +1,291 @@
+fecha,prueba,config,simbolos,periodo,costes,papel,n_ops,neto_pct,max_dd_pct,profit_factor,esperanza_R,t,p_bootstrap,positiva
+2026-12-14,fase1,15m · Donchian 20 · stop 1.5×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,712,-99.07,-99.18,0.533,-0.3114,-7.321,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 1.5×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,555,-97.85,-98.1,0.453,-0.3287,-6.95,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 1.5×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,611,-98.97,-99.1,0.556,-0.3425,-5.339,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 1.5×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,504,-96.68,-97.13,0.592,-0.302,-4.132,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 1.5×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,608,-98.85,-98.99,0.642,-0.3208,-4.014,0.9998,no
+2026-12-14,fase1,15m · Donchian 20 · stop 1.5×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,490,-96.67,-97.07,0.601,-0.3007,-3.403,0.9992,no
+2026-12-14,fase1,15m · Donchian 20 · stop 2.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,764,-98.26,-98.41,0.522,-0.2525,-7.425,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 2.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,576,-95.8,-96.18,0.462,-0.2627,-6.769,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,651,-98.31,-98.46,0.593,-0.2866,-5.28,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,500,-93.03,-93.65,0.594,-0.2387,-3.705,0.9994,no
+2026-12-14,fase1,15m · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,601,-97.12,-97.38,0.667,-0.2558,-3.599,0.9994,no
+2026-12-14,fase1,15m · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,475,-93.37,-93.95,0.599,-0.2446,-2.972,0.996,no
+2026-12-14,fase1,15m · Donchian 20 · stop 3.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,876,-95.95,-96.21,0.522,-0.1768,-8.189,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 3.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,592,-89.24,-89.94,0.468,-0.1824,-7.002,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,688,-94.71,-95.04,0.667,-0.1964,-4.822,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,490,-85.68,-86.57,0.624,-0.1813,-3.719,0.9994,no
+2026-12-14,fase1,15m · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,585,-95.17,-95.43,0.654,-0.2349,-4.477,1.0,no
+2026-12-14,fase1,15m · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,458,-89.21,-89.8,0.593,-0.2186,-3.493,0.9988,no
+2026-12-14,fase1,15m · Donchian 40 · stop 1.5×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,635,-97.46,-97.84,0.559,-0.2683,-5.307,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 1.5×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,460,-95.2,-95.91,0.462,-0.3117,-5.858,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 1.5×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,549,-97.3,-97.62,0.545,-0.2917,-4.195,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 1.5×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,425,-93.14,-93.96,0.63,-0.276,-3.315,0.9978,no
+2026-12-14,fase1,15m · Donchian 40 · stop 1.5×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,518,-94.72,-95.35,0.664,-0.2374,-2.876,0.997,no
+2026-12-14,fase1,15m · Donchian 40 · stop 1.5×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,408,-91.32,-92.36,0.652,-0.2547,-2.763,0.9966,no
+2026-12-14,fase1,15m · Donchian 40 · stop 2.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,652,-94.99,-95.45,0.568,-0.2141,-5.238,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 2.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,467,-91.99,-92.73,0.47,-0.2572,-5.862,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,550,-95.24,-95.66,0.584,-0.2478,-4.086,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,413,-89.78,-90.68,0.609,-0.2456,-3.335,0.9994,no
+2026-12-14,fase1,15m · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,500,-91.77,-92.5,0.695,-0.2098,-2.743,0.9962,no
+2026-12-14,fase1,15m · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,390,-87.54,-88.64,0.654,-0.2271,-2.581,0.9928,no
+2026-12-14,fase1,15m · Donchian 40 · stop 3.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,675,-88.14,-89.03,0.56,-0.1505,-5.511,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 3.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,472,-83.17,-84.3,0.464,-0.1825,-6.119,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,550,-91.78,-92.29,0.588,-0.2111,-4.805,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,399,-85.23,-86.15,0.554,-0.2239,-4.288,1.0,no
+2026-12-14,fase1,15m · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,484,-86.05,-86.82,0.688,-0.1772,-2.893,0.9968,no
+2026-12-14,fase1,15m · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,373,-83.67,-84.57,0.6,-0.2212,-3.372,0.9988,no
+2026-12-14,fase1,15m · Donchian 80 · stop 1.5×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,508,-93.98,-94.47,0.527,-0.256,-4.649,1.0,no
+2026-12-14,fase1,15m · Donchian 80 · stop 1.5×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,353,-88.18,-89.54,0.468,-0.2835,-4.53,1.0,no
+2026-12-14,fase1,15m · Donchian 80 · stop 1.5×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,441,-90.79,-91.26,0.626,-0.2293,-2.758,0.9962,no
+2026-12-14,fase1,15m · Donchian 80 · stop 1.5×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,317,-81.51,-82.45,0.684,-0.2255,-2.221,0.9842,no
+2026-12-14,fase1,15m · Donchian 80 · stop 1.5×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,409,-82.46,-83.36,0.729,-0.1625,-1.661,0.9488,no
+2026-12-14,fase1,15m · Donchian 80 · stop 1.5×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,304,-74.62,-76.54,0.726,-0.1806,-1.598,0.9416,no
+2026-12-14,fase1,15m · Donchian 80 · stop 2.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,517,-87.63,-88.52,0.587,-0.1855,-3.833,1.0,no
+2026-12-14,fase1,15m · Donchian 80 · stop 2.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,352,-81.57,-82.91,0.495,-0.2259,-4.238,1.0,no
+2026-12-14,fase1,15m · Donchian 80 · stop 2.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,434,-88.03,-88.45,0.614,-0.2141,-3.056,0.9982,no
+2026-12-14,fase1,15m · Donchian 80 · stop 2.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,308,-75.78,-76.61,0.66,-0.1998,-2.31,0.9848,no
+2026-12-14,fase1,15m · Donchian 80 · stop 2.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,395,-80.5,-81.17,0.738,-0.1653,-1.883,0.967,no
+2026-12-14,fase1,15m · Donchian 80 · stop 2.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,290,-70.62,-71.63,0.712,-0.1736,-1.69,0.9434,no
+2026-12-14,fase1,15m · Donchian 80 · stop 3.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,531,-77.77,-79.12,0.58,-0.1338,-4.167,1.0,no
+2026-12-14,fase1,15m · Donchian 80 · stop 3.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,354,-69.4,-70.89,0.499,-0.1605,-4.448,1.0,no
+2026-12-14,fase1,15m · Donchian 80 · stop 3.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,428,-83.56,-83.96,0.599,-0.194,-3.754,1.0,no
+2026-12-14,fase1,15m · Donchian 80 · stop 3.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,297,-68.9,-69.65,0.621,-0.1795,-2.787,0.995,no
+2026-12-14,fase1,15m · Donchian 80 · stop 3.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,375,-75.63,-76.03,0.697,-0.1634,-2.406,0.9898,no
+2026-12-14,fase1,15m · Donchian 80 · stop 3.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,275,-64.05,-64.64,0.669,-0.1634,-2.076,0.9798,no
+2026-12-14,fase1,1h · Donchian 20 · stop 1.5×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,235,-33.44,-42.9,0.851,-0.0638,-0.772,0.791,no
+2026-12-14,fase1,1h · Donchian 20 · stop 1.5×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,167,-24.41,-33.12,0.857,-0.0589,-0.571,0.7196,no
+2026-12-14,fase1,1h · Donchian 20 · stop 1.5×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,198,-43.22,-53.44,0.803,-0.0984,-0.75,0.7694,no
+2026-12-14,fase1,1h · Donchian 20 · stop 1.5×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,151,-26.79,-41.87,0.848,-0.0631,-0.426,0.6668,no
+2026-12-14,fase1,1h · Donchian 20 · stop 1.5×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,176,-47.72,-61.75,0.781,-0.1232,-0.75,0.7774,no
+2026-12-14,fase1,1h · Donchian 20 · stop 1.5×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,135,-16.95,-41.99,0.909,-0.0089,-0.046,0.5536,no
+2026-12-14,fase1,1h · Donchian 20 · stop 2.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,231,-18.72,-23.83,0.889,-0.0312,-0.485,0.6776,no
+2026-12-14,fase1,1h · Donchian 20 · stop 2.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,166,-15.26,-22.65,0.883,-0.0353,-0.443,0.6692,no
+2026-12-14,fase1,1h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,191,-28.26,-43.82,0.837,-0.0572,-0.533,0.7052,no
+2026-12-14,fase1,1h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,147,-19.86,-38.58,0.857,-0.0471,-0.391,0.6598,no
+2026-12-14,fase1,1h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,160,-3.93,-42.37,0.979,0.0488,0.288,0.4068,no
+2026-12-14,fase1,1h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,127,21.48,-34.15,1.136,0.1424,0.71,0.2456,si
+2026-12-14,fase1,1h · Donchian 20 · stop 3.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,230,-11.67,-15.87,0.898,-0.0208,-0.482,0.6716,no
+2026-12-14,fase1,1h · Donchian 20 · stop 3.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,166,-9.63,-15.54,0.892,-0.024,-0.451,0.6732,no
+2026-12-14,fase1,1h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,184,-25.28,-35.84,0.8,-0.0632,-0.814,0.797,no
+2026-12-14,fase1,1h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,144,-23.86,-31.82,0.768,-0.0803,-0.933,0.823,no
+2026-12-14,fase1,1h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,152,-18.23,-37.48,0.862,-0.0348,-0.289,0.6348,no
+2026-12-14,fase1,1h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,121,0.45,-26.02,1.004,0.0364,0.254,0.429,si
+2026-12-14,fase1,1h · Donchian 40 · stop 1.5×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,182,-43.65,-53.1,0.747,-0.1367,-1.515,0.927,no
+2026-12-14,fase1,1h · Donchian 40 · stop 1.5×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,130,-22.71,-42.26,0.847,-0.0755,-0.659,0.7524,no
+2026-12-14,fase1,1h · Donchian 40 · stop 1.5×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,157,-44.96,-57.11,0.756,-0.1527,-1.074,0.8622,no
+2026-12-14,fase1,1h · Donchian 40 · stop 1.5×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,119,-21.28,-42.18,0.867,-0.0569,-0.327,0.6558,no
+2026-12-14,fase1,1h · Donchian 40 · stop 1.5×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,143,-44.68,-57.51,0.756,-0.1484,-0.818,0.8054,no
+2026-12-14,fase1,1h · Donchian 40 · stop 1.5×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,110,-11.69,-38.82,0.93,0.012,0.053,0.5,no
+2026-12-14,fase1,1h · Donchian 40 · stop 2.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,180,-32.02,-39.64,0.759,-0.0951,-1.365,0.906,no
+2026-12-14,fase1,1h · Donchian 40 · stop 2.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,129,-15.21,-30.52,0.863,-0.0502,-0.57,0.7138,no
+2026-12-14,fase1,1h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,149,-32.93,-44.17,0.775,-0.1065,-0.901,0.8152,no
+2026-12-14,fase1,1h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,113,-9.64,-32.55,0.92,-0.0132,-0.092,0.5508,no
+2026-12-14,fase1,1h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,131,-21.2,-44.85,0.861,-0.0246,-0.128,0.5732,no
+2026-12-14,fase1,1h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,102,15.58,-29.22,1.116,0.149,0.627,0.2858,si
+2026-12-14,fase1,1h · Donchian 40 · stop 3.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,179,-21.8,-27.67,0.762,-0.0632,-1.35,0.9058,no
+2026-12-14,fase1,1h · Donchian 40 · stop 3.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,129,-9.86,-20.97,0.866,-0.0341,-0.579,0.7182,no
+2026-12-14,fase1,1h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,142,-23.87,-35.23,0.774,-0.0812,-0.94,0.816,no
+2026-12-14,fase1,1h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,111,-12.77,-26.43,0.852,-0.046,-0.453,0.6864,no
+2026-12-14,fase1,1h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,124,-24.02,-37.48,0.791,-0.075,-0.535,0.7196,no
+2026-12-14,fase1,1h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,99,-1.5,-24.87,0.984,0.0326,0.194,0.4562,no
+2026-12-14,fase1,1h · Donchian 80 · stop 1.5×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,138,-47.13,-50.68,0.62,-0.2124,-2.194,0.9806,no
+2026-12-14,fase1,1h · Donchian 80 · stop 1.5×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,96,-33.19,-43.22,0.686,-0.1858,-1.415,0.9194,no
+2026-12-14,fase1,1h · Donchian 80 · stop 1.5×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,118,-42.01,-55.52,0.701,-0.1904,-1.092,0.8614,no
+2026-12-14,fase1,1h · Donchian 80 · stop 1.5×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,89,-25.35,-48.51,0.786,-0.1143,-0.526,0.7132,no
+2026-12-14,fase1,1h · Donchian 80 · stop 1.5×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,108,-41.61,-57.12,0.722,-0.1775,-0.775,0.7858,no
+2026-12-14,fase1,1h · Donchian 80 · stop 1.5×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,83,-15.42,-43.92,0.884,-0.0149,-0.052,0.5508,no
+2026-12-14,fase1,1h · Donchian 80 · stop 2.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,136,-35.04,-38.2,0.641,-0.1478,-1.955,0.9722,no
+2026-12-14,fase1,1h · Donchian 80 · stop 2.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,95,-24.69,-32.35,0.7,-0.1349,-1.319,0.9038,no
+2026-12-14,fase1,1h · Donchian 80 · stop 2.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,115,-41.34,-50.19,0.645,-0.2031,-1.461,0.9182,no
+2026-12-14,fase1,1h · Donchian 80 · stop 2.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,87,-27.44,-43.69,0.719,-0.1493,-0.865,0.8038,no
+2026-12-14,fase1,1h · Donchian 80 · stop 2.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,104,-40.27,-51.45,0.676,-0.1976,-1.075,0.8624,no
+2026-12-14,fase1,1h · Donchian 80 · stop 2.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,81,-18.28,-39.84,0.83,-0.0667,-0.294,0.6366,no
+2026-12-14,fase1,1h · Donchian 80 · stop 3.0×ATR · trailing 2.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,135,-24.09,-26.7,0.647,-0.0973,-1.912,0.9702,no
+2026-12-14,fase1,1h · Donchian 80 · stop 3.0×ATR · trailing 2.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,95,-16.64,-22.41,0.706,-0.0894,-1.309,0.9014,no
+2026-12-14,fase1,1h · Donchian 80 · stop 3.0×ATR · trailing 3.5×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,111,-34.01,-42.36,0.61,-0.1711,-1.689,0.9518,no
+2026-12-14,fase1,1h · Donchian 80 · stop 3.0×ATR · trailing 3.5×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,86,-26.74,-36.66,0.638,-0.1632,-1.344,0.91,no
+2026-12-14,fase1,1h · Donchian 80 · stop 3.0×ATR · trailing 5.0×ATR · 24/7,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,97,-34.13,-46.73,0.635,-0.1837,-1.253,0.8942,no
+2026-12-14,fase1,1h · Donchian 80 · stop 3.0×ATR · trailing 5.0×ATR · Lon-NY,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,76,-16.38,-34.71,0.79,-0.0817,-0.454,0.6896,no
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,562,72.79,-41.38,1.092,0.0814,0.976,0.16,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,876,68.46,-47.15,1.066,0.0829,1.166,0.1118,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,310,29.47,-34.01,1.072,0.0672,0.714,0.2402,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,456,-6.04,-51.15,0.987,0.0215,0.281,0.394,no
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,304,30.42,-34.74,1.071,0.0697,0.733,0.239,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,448,4.64,-41.22,1.009,0.0338,0.442,0.3406,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,477,91.12,-39.83,1.1,0.1112,1.079,0.1362,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,740,252.09,-49.03,1.131,0.1632,1.773,0.0376,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,271,21.91,-40.61,1.054,0.079,0.601,0.2842,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,399,29.94,-56.73,1.055,0.0868,0.801,0.2136,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,264,37.71,-32.2,1.086,0.1019,0.782,0.2264,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,390,67.66,-48.18,1.102,0.1225,1.105,0.1334,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,540,49.25,-36.08,1.095,0.0541,0.898,0.1844,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,835,88.45,-41.42,1.116,0.0678,1.291,0.0836,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,301,9.38,-31.63,1.034,0.029,0.417,0.3436,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,437,-4.55,-39.89,0.987,0.0109,0.192,0.4256,no
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,291,20.13,-31.21,1.071,0.0456,0.641,0.2646,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,428,6.56,-32.27,1.018,0.0237,0.417,0.3534,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,440,56.85,-35.58,1.097,0.0798,0.899,0.1846,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,681,154.08,-40.94,1.144,0.1146,1.575,0.0498,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,248,14.79,-33.14,1.049,0.0522,0.502,0.3108,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,369,24.04,-43.0,1.06,0.0607,0.721,0.243,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,238,34.54,-31.65,1.111,0.087,0.833,0.2116,si
+2026-12-14,fase1b,1h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,363,39.99,-37.39,1.094,0.0776,0.913,0.1868,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,434,91.0,-41.9,1.112,0.1126,1.109,0.1278,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,660,137.38,-49.33,1.107,0.1258,1.447,0.0676,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,242,55.29,-32.54,1.151,0.1179,1.093,0.134,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,354,21.33,-41.07,1.044,0.0547,0.639,0.2662,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,237,58.81,-35.74,1.149,0.1245,1.146,0.1222,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,343,33.5,-45.61,1.063,0.0697,0.808,0.2128,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,382,78.97,-44.96,1.083,0.1303,1.015,0.141,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,589,126.81,-54.09,1.077,0.1494,1.42,0.0682,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,210,64.68,-37.86,1.151,0.1707,1.034,0.1472,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,311,38.6,-47.98,1.067,0.1081,0.853,0.2038,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,203,100.04,-38.59,1.199,0.2254,1.319,0.0906,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,299,81.06,-53.47,1.113,0.1574,1.198,0.1084,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,414,65.16,-34.49,1.143,0.0804,1.101,0.1266,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,625,142.51,-39.06,1.194,0.1052,1.627,0.0432,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,233,37.0,-25.9,1.163,0.0817,1.029,0.1502,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,337,26.49,-30.78,1.087,0.051,0.804,0.2124,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,225,46.32,-23.44,1.198,0.0993,1.229,0.1078,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,326,36.86,-24.71,1.117,0.0637,0.997,0.1584,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,351,56.41,-39.18,1.108,0.0971,0.922,0.1762,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,542,144.32,-44.68,1.148,0.134,1.565,0.0504,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,192,54.44,-33.24,1.199,0.1436,1.119,0.1304,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,287,43.13,-32.49,1.115,0.0946,0.973,0.1688,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,184,80.02,-29.44,1.275,0.191,1.433,0.0722,si
+2026-12-14,fase1b,1h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,279,58.1,-37.35,1.147,0.1135,1.143,0.1238,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,122,65.81,-24.02,1.359,0.2465,1.311,0.0864,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,186,104.13,-32.62,1.305,0.2368,1.653,0.0458,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,76,71.13,-16.74,1.718,0.4023,1.564,0.0496,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,111,87.12,-19.88,1.57,0.3279,1.676,0.037,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,67,83.77,-16.66,1.973,0.5082,1.77,0.0324,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,100,93.57,-19.78,1.681,0.3794,1.777,0.0268,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,106,66.87,-21.53,1.371,0.2938,1.245,0.0906,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,165,93.07,-27.2,1.317,0.2614,1.475,0.0608,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,63,88.05,-20.68,1.972,0.5682,1.712,0.0268,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,97,89.61,-28.73,1.641,0.3959,1.589,0.0422,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,55,87.67,-19.6,2.114,0.645,1.756,0.0266,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,86,93.72,-24.35,1.722,0.456,1.665,0.0386,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,115,38.95,-16.74,1.367,0.1632,1.214,0.1074,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,177,79.06,-21.74,1.417,0.19,1.859,0.0244,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,72,37.57,-14.12,1.605,0.2458,1.329,0.0828,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,106,57.04,-14.44,1.625,0.2381,1.712,0.0352,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,65,41.17,-12.83,1.744,0.2922,1.453,0.0602,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,95,63.14,-14.37,1.792,0.285,1.875,0.022,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,95,46.67,-15.54,1.435,0.23,1.29,0.0814,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,148,83.83,-19.67,1.476,0.242,1.787,0.0314,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,57,54.79,-15.83,1.91,0.4235,1.624,0.045,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,86,74.44,-15.85,1.855,0.3656,1.9,0.0198,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,51,50.19,-14.05,1.97,0.4373,1.623,0.0414,si
+2026-12-14,fase1b,4h · Donchian 20 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,78,68.0,-14.54,1.868,0.373,1.806,0.0248,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,101,74.19,-24.02,1.527,0.3171,1.523,0.0536,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,152,108.3,-25.18,1.472,0.2848,1.844,0.0282,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,71,75.84,-14.88,1.847,0.4435,1.741,0.0312,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,106,66.5,-19.13,1.487,0.2785,1.485,0.062,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,63,69.64,-15.65,1.916,0.4698,1.674,0.0332,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,95,67.12,-19.65,1.566,0.3113,1.528,0.0596,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,87,77.54,-30.28,1.574,0.392,1.439,0.066,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,135,103.76,-31.45,1.5,0.3295,1.637,0.041,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,58,97.05,-17.05,2.194,0.6523,1.894,0.018,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,92,73.78,-28.66,1.573,0.3628,1.443,0.0682,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,51,79.29,-21.22,2.12,0.6457,1.693,0.0352,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 2.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,81,73.01,-25.15,1.624,0.4071,1.462,0.0552,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,93,52.87,-17.97,1.668,0.2514,1.653,0.0408,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,144,83.89,-17.19,1.664,0.2336,2.121,0.0112,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,67,41.55,-12.21,1.754,0.2817,1.532,0.0518,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,101,46.58,-13.55,1.566,0.2116,1.579,0.0498,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,59,41.6,-12.83,1.894,0.3212,1.582,0.0434,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,90,50.16,-13.87,1.718,0.2501,1.719,0.034,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,77,60.35,-20.87,1.751,0.3406,1.585,0.0502,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,122,85.49,-20.84,1.703,0.2911,1.908,0.0238,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,53,57.78,-14.52,2.065,0.4703,1.748,0.03,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA100d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,82,62.45,-15.05,1.782,0.3361,1.736,0.0348,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,47,50.38,-15.54,2.084,0.4759,1.614,0.0392,si
+2026-12-14,fase1b,4h · Donchian 40 · stop 3.0×ATR · trailing 5.0×ATR · 24/7 · EMA200d · tope 2,SOL+ETH,2023-12-14/2026-12-14,x1,rejilla,74,53.82,-16.65,1.76,0.3317,1.588,0.046,si
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · hold hasta 21h · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,311,-75.15,-76.42,0.706,-0.2312,-2.369,0.9894,no
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · hold hasta 21h · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,186,-55.16,-62.27,0.748,-0.2129,-1.553,0.9344,no
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · hold hasta 21h · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,163,-57.85,-67.86,0.725,-0.24,-1.653,0.946,no
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · trail 2.5×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,351,-85.79,-86.8,0.573,-0.3032,-3.812,1.0,no
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · trail 2.5×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,200,-60.97,-65.81,0.696,-0.2557,-2.3,0.9848,no
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · trail 2.5×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,182,-61.66,-67.72,0.681,-0.2478,-2.041,0.9718,no
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · trail 4.0×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,316,-75.43,-76.76,0.686,-0.2279,-2.424,0.9902,no
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · trail 4.0×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,187,-52.68,-59.3,0.754,-0.1927,-1.445,0.9276,no
+2026-12-14,fase1c,ORB_NY · stop 1.5×ATR · trail 4.0×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,164,-56.37,-66.32,0.721,-0.2299,-1.639,0.941,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · hold hasta 21h · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,280,-43.06,-56.86,0.814,-0.0937,-1.345,0.9058,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · hold hasta 21h · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,170,-20.83,-43.0,0.881,-0.0617,-0.634,0.7474,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · hold hasta 21h · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,139,-19.8,-42.73,0.864,-0.0622,-0.572,0.7226,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · trail 2.5×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,336,-60.65,-62.33,0.673,-0.1363,-2.615,0.9952,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · trail 2.5×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,192,-35.5,-46.2,0.766,-0.1145,-1.568,0.9408,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · trail 2.5×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,171,-32.97,-44.23,0.756,-0.1063,-1.321,0.8994,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · trail 4.0×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,285,-44.74,-54.6,0.797,-0.0977,-1.46,0.9266,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · trail 4.0×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,171,-26.5,-42.03,0.844,-0.0834,-0.876,0.8088,no
+2026-12-14,fase1c,ORB_NY · stop 2.5×ATR · trail 4.0×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,140,-27.74,-44.03,0.804,-0.0995,-0.939,0.835,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · hold hasta 21h · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,355,-94.76,-94.95,0.65,-0.4429,-3.722,0.9998,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · hold hasta 21h · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,209,-83.08,-87.53,0.681,-0.4584,-2.881,0.9942,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · hold hasta 21h · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,194,-62.31,-72.77,0.78,-0.2354,-1.315,0.9032,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · trail 2.5×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,387,-95.94,-96.16,0.497,-0.4534,-5.589,1.0,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · trail 2.5×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,228,-85.58,-87.31,0.513,-0.4723,-4.683,0.9998,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · trail 2.5×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,217,-76.53,-79.34,0.593,-0.3449,-3.074,0.997,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · trail 4.0×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,362,-95.73,-95.83,0.596,-0.4716,-4.743,1.0,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · trail 4.0×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,218,-85.08,-86.75,0.598,-0.4763,-3.829,0.9992,no
+2026-12-14,fase1c,ASIAN_BO · stop 1.5×ATR · trail 4.0×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,202,-71.23,-74.45,0.69,-0.3089,-2.179,0.981,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · hold hasta 21h · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,324,-85.57,-85.98,0.646,-0.2885,-3.248,0.9986,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · hold hasta 21h · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,191,-66.93,-71.22,0.683,-0.2797,-2.329,0.9834,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · hold hasta 21h · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,168,-46.9,-52.57,0.765,-0.1613,-1.186,0.8784,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · trail 2.5×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,382,-87.96,-88.21,0.514,-0.2762,-4.879,1.0,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · trail 2.5×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,222,-68.85,-70.7,0.566,-0.2654,-3.416,0.999,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · trail 2.5×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,212,-59.82,-62.2,0.625,-0.2039,-2.456,0.9902,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · trail 4.0×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,343,-86.48,-86.87,0.619,-0.2872,-3.921,0.9998,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · trail 4.0×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,202,-65.74,-69.06,0.653,-0.2618,-2.673,0.9928,no
+2026-12-14,fase1c,ASIAN_BO · stop 2.5×ATR · trail 4.0×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,183,-50.77,-55.54,0.724,-0.1748,-1.628,0.9454,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · hold hasta 21h · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,354,-91.34,-91.78,0.653,-0.3603,-2.722,0.994,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · hold hasta 21h · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,229,-90.81,-91.32,0.599,-0.535,-3.647,0.9994,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · hold hasta 21h · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,208,-73.69,-76.19,0.706,-0.3252,-1.859,0.9646,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · trail 2.5×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,371,-93.22,-93.66,0.512,-0.3995,-4.22,1.0,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · trail 2.5×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,235,-87.44,-88.14,0.486,-0.4977,-5.429,1.0,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · trail 2.5×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,220,-82.61,-83.89,0.524,-0.4252,-4.041,1.0,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · trail 4.0×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,359,-92.4,-92.84,0.599,-0.3871,-3.419,0.9992,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · trail 4.0×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,231,-91.35,-91.84,0.553,-0.5588,-5.048,0.9998,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 1.5×ATR · trail 4.0×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,211,-79.2,-81.05,0.625,-0.3897,-2.832,0.9958,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · hold hasta 21h · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,337,-84.73,-84.95,0.656,-0.2583,-2.691,0.995,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · hold hasta 21h · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,214,-79.9,-80.44,0.609,-0.3565,-3.251,0.9978,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · hold hasta 21h · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,191,-61.43,-62.46,0.696,-0.2251,-1.753,0.9554,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · trail 2.5×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,365,-85.45,-85.74,0.545,-0.265,-4.113,1.0,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · trail 2.5×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,229,-73.95,-74.65,0.53,-0.2943,-4.146,1.0,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · trail 2.5×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,215,-66.76,-67.75,0.578,-0.248,-3.154,0.9982,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · trail 4.0×ATR · sin EMA · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,343,-85.6,-85.81,0.626,-0.2803,-3.517,0.9998,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · trail 4.0×ATR · EMA50d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,217,-78.93,-79.7,0.584,-0.3493,-4.022,0.9996,no
+2026-12-14,fase1c,SQUEEZE_15M · stop 2.5×ATR · trail 4.0×ATR · EMA200d · tope 1,SOL+ETH,2025-12-14/2026-08-14,x1,rejilla,196,-64.33,-65.82,0.658,-0.2477,-2.406,0.9914,no
+2026-12-14,ciega,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC,2023-12-14/2026-12-14,x1,ciega,53,74.72,-9.19,2.259,0.6398,1.996,0.0174,si
+2026-12-14,ciega,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BNB,2023-12-14/2026-12-14,x1,ciega,51,27.92,-24.08,1.465,0.2763,1.1,0.1344,si
+2026-12-14,ciega,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,LINK,2023-12-14/2026-12-14,x1,ciega,58,-3.6,-15.24,0.935,-0.0169,-0.104,0.5594,no
+2026-12-14,ciega,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,AVAX,2023-12-14/2026-12-14,x1,ciega,53,-19.26,-21.76,0.579,-0.2328,-1.557,0.9348,no
+2026-12-14,ciega,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC+BNB+LINK+AVAX,2023-12-14/2026-12-14,x1,ciega,107,59.75,-23.35,1.398,0.2952,1.633,0.0388,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC+ETH+SOL,2023-12-14/2026-12-14,x1,diagnostico,80,94.01,-12.84,2.048,0.4886,2.068,0.0106,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC+ETH+SOL,2023-12-14/2026-12-14,x2,diagnostico,80,82.26,-13.86,1.895,0.4318,1.832,0.0236,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC+ETH+SOL,2023-12-14/2026-12-14,x3,diagnostico,80,68.88,-14.96,1.734,0.3777,1.607,0.0446,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x1,diagnostico,67,83.77,-16.66,1.973,0.5082,1.77,0.0324,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x2,diagnostico,67,73.33,-17.46,1.83,0.466,1.627,0.0452,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL+ETH,2023-12-14/2026-12-14,x3,diagnostico,67,64.45,-18.25,1.713,0.4238,1.483,0.0634,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC+BNB+LINK+AVAX,2023-12-14/2026-12-14,x1,diagnostico,107,59.75,-23.35,1.398,0.2952,1.633,0.0388,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC+BNB+LINK+AVAX,2023-12-14/2026-12-14,x2,diagnostico,108,45.26,-25.08,1.302,0.2329,1.303,0.0902,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC+BNB+LINK+AVAX,2023-12-14/2026-12-14,x3,diagnostico,108,28.26,-28.87,1.188,0.1811,1.017,0.1496,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC,2023-12-14/2026-12-14,x1,diagnostico,53,74.72,-9.19,2.259,0.6398,1.996,0.0174,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC,2023-12-14/2026-12-14,x2,diagnostico,53,64.37,-9.8,2.033,0.5709,1.785,0.0304,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BTC,2023-12-14/2026-12-14,x3,diagnostico,54,50.4,-12.62,1.791,0.4533,1.438,0.0692,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,ETH,2023-12-14/2026-12-14,x1,diagnostico,53,66.74,-14.66,2.103,0.5393,1.641,0.0328,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,ETH,2023-12-14/2026-12-14,x2,diagnostico,53,59.11,-16.24,1.952,0.4945,1.509,0.048,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,ETH,2023-12-14/2026-12-14,x3,diagnostico,53,52.2,-18.07,1.818,0.4496,1.375,0.0684,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL,2023-12-14/2026-12-14,x1,diagnostico,47,17.01,-17.99,1.337,0.1991,0.754,0.2242,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL,2023-12-14/2026-12-14,x2,diagnostico,47,13.06,-18.76,1.251,0.1617,0.613,0.2706,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,SOL,2023-12-14/2026-12-14,x3,diagnostico,48,5.98,-19.52,1.107,0.0921,0.355,0.3804,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BNB,2023-12-14/2026-12-14,x1,diagnostico,51,27.92,-24.08,1.465,0.2763,1.1,0.1344,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BNB,2023-12-14/2026-12-14,x2,diagnostico,51,20.36,-26.4,1.327,0.2155,0.859,0.1978,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,BNB,2023-12-14/2026-12-14,x3,diagnostico,51,13.23,-28.75,1.205,0.1549,0.618,0.2752,si
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,LINK,2023-12-14/2026-12-14,x1,diagnostico,58,-3.6,-15.24,0.935,-0.0169,-0.104,0.5594,no
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,LINK,2023-12-14/2026-12-14,x2,diagnostico,58,-7.34,-16.3,0.87,-0.0511,-0.314,0.6352,no
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,LINK,2023-12-14/2026-12-14,x3,diagnostico,58,-10.92,-17.36,0.811,-0.0851,-0.524,0.704,no
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,AVAX,2023-12-14/2026-12-14,x1,diagnostico,53,-19.26,-21.76,0.579,-0.2328,-1.557,0.9348,no
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,AVAX,2023-12-14/2026-12-14,x2,diagnostico,53,-20.7,-23.08,0.554,-0.2626,-1.76,0.9532,no
+2026-12-20,robustez_costes,4h · Donchian 20 · stop 2.0×ATR · trailing 3.5×ATR · 24/7 · EMA200d · tope 1,AVAX,2023-12-14/2026-12-14,x3,diagnostico,53,-22.58,-24.84,0.524,-0.2924,-1.965,0.9694,no

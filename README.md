@@ -25,10 +25,18 @@ python bot_testnet.py --live-testnet --forzar    # repite la última vela (solo 
 
 Sin claves en el entorno, `--live-testnet` pasa solo a `--dry-run`. Para reanudar tras una parada global hay que editar `estado_bot.json` a mano (`"parada_global": false`) después de revisarla.
 
+## Robustez de la 4h «prudente» (2026-12-20)
+Criterios fijados antes de ejecutar, en la cabecera de `robustez.py`. Detalle en [resultados/resumen_robustez.md](resultados/resumen_robustez.md).
+- **Costes x2 (comisión y slippage): aguanta** en la cartera del bot, BTC+ETH+SOL (+94,0 % → +82,3 %; PF 1,90), y en la ciega (+59,8 % → +45,3 %; PF 1,30). LINK y AVAX pierden ya con costes normales.
+- **Frente a 1.000 mercados aleatorios:** solo el 0,3 % iguala o supera el t de BTC+ETH+SOL y el 1,8 % el de la cartera ciega. Por separado pasan BTC y ETH; **no pasan SOL (11,9 %), BNB (5,5 %), LINK ni AVAX**. El dato más limpio es el de la cartera ciega, porque sus activos no se usaron para elegir nada.
+- **Intentos:** `resultados/registro_pruebas.csv` recoge 258 variantes de búsqueda. El t de la cartera del bot (2,07) queda por debajo del máximo de ~2,85 que daría el azar con 258 ideas independientes (techo orientativo: muchas se parecen).
+- **Límites:** todo es el mismo periodo 2023-2026 con activos muy correlacionados, y son 80 operaciones. Solo los datos nuevos del *paper trading* pueden confirmarla.
+- **Regla:** toda variante nueva se anota con `registrar()` de `registro_pruebas.py`, también si falla. Nada de cambiar parámetros para mejorar estas cifras.
+
 ## Prueba ciega independiente — 4h «prudente» congelada (2026-12-14)
 - **Activos nuevos (no vistos):** `BTCUSDT`, `BNBUSDT`, `LINKUSDT`, `AVAXUSDT` (4 años reales, 3 años de evaluación 2023-12-14 → 2026-12-14, sin tocar ni un parámetro).
 - **Resultados:** **BTC +74,7 % (DD −9,2 %, PF 2,26, bootstrap 1,7 %)**, BNB +27,9 % (PF 1,46), LINK −3,6 %, AVAX −19,3 %. Cartera conjunta de los 4 nuevos (300 €, tope 1 dir): **+59,8 % (DD −23,3 %, PF 1,40, bootstrap 3,9 %, +79,94 € sin top 2)**.
-- **Conclusión:** la estrategia `4h prudente` **pasa la prueba ciega en los grandes líquidos (BTC, ETH, SOL, BNB)** y queda lista para **Fase 2 (*paper trading* en testnet)** sobre `BTCUSDT`, `ETHUSDT` y `SOLUSDT`. Detalle en [resultados/resumen_prueba_ciega.md](resultados/resumen_prueba_ciega.md).
+- **Conclusión (matizada el 2026-12-20):** de los 4 activos no vistos **ganan 2 (BTC y BNB) y pierden 2 (LINK y AVAX)**. La cartera de los cuatro gana y supera al azar (p = 1,8 %, ver Robustez). Decir que «funciona en los grandes líquidos» es una explicación posterior al resultado, no algo que esta prueba demuestre; ETH y SOL, además, ya se habían visto en la Fase 1B. Es **prometedora, no demostrada**: justifica el *paper trading* sobre `BTCUSDT`, `ETHUSDT` y `SOLUSDT`, no el dinero real. Detalle en [resultados/resumen_prueba_ciega.md](resultados/resumen_prueba_ciega.md).
 
 ## Fase 1C — Intradía de sesión (100 % plano al irse a dormir, 21:00 UTC)
 - **Motivo:** Edgar pidió que el bot opere mientras él trabaja y se apague plano al irse a dormir (sin posiciones nocturnas ni de varios días).
@@ -105,6 +113,8 @@ Detalle completo en [resultados/resumen_backtest.md](resultados/resumen_backtest
 ```
 descargar_datos.py      descarga velas, funding y filtros del contrato (Binance; si da 451/403, pasa solo a Bybit)
 backtest.py             indicadores (Donchian, ATR, EMA diaria), motor vela a vela (taker/maker, tope x5, tope por dirección), métricas
+robustez.py             costes x2/x3 y 1.000 mercados aleatorios: python robustez.py
+registro_pruebas.py     historial de todas las variantes probadas (regenera resultados/registro_pruebas.csv)
 walk_forward.py         Fase 1B: 6 ventanas IS 12 m + OOS 6 m, rejilla de 96, OOS encadenado, diagnósticos e informe (~40 s)
 bot_testnet.py          Fase 2: bot 4h (dry-run / paper-local sin claves / live-testnet), estado en estado_bot.json
 tests/test_bot_testnet.py 31 tests: bloqueo testnet, firma HMAC, tick/step, velas sin cerrar, idempotencia, prioridad,
