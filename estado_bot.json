@@ -7,26 +7,26 @@
   "capital_inicio_dia": 300.0,
   "kill_switch_dia": false,
   "parada_global": false,
-  "ultima_vela_utc": "2026-12-20T08:00:00+00:00",
+  "ultima_vela_utc": "2026-12-20T12:00:00+00:00",
   "fuente_velas": "binance_spot",
   "posiciones": {},
-  "actualizado_utc": "2026-12-20 14:11 UTC",
+  "actualizado_utc": "2026-12-20 19:52 UTC",
   "comisiones_totales": 0.0,
   "slippage_total": 0.0,
   "modo": "paper-local",
   "pipeline": {
     "scout": {
-      "total": 105,
-      "ultimo": "08:00 vela 4h 20/12 08:00 UTC descargada · cierres BTC 46505.7, ETH 1552.39, SOL 59.9"
+      "total": 108,
+      "ultimo": "12:00 vela 4h 20/12 12:00 UTC descargada · cierres BTC 46382.9, ETH 1533.93, SOL 60"
     },
     "filter": {
       "pasan": 0,
-      "descartados": 105,
-      "ultimo": "08:00 descarta BTC/ETH/SOL · sin ruptura Donchian · EMA200d bajista"
+      "descartados": 108,
+      "ultimo": "12:00 descarta BTC/ETH/SOL · sin ruptura Donchian · EMA200d bajista"
     },
     "analyst": {
       "total": 0,
-      "ultimo": "08:00 sin candidatos"
+      "ultimo": "12:00 sin candidatos"
     },
     "executor": {
       "entradas": 0,
@@ -35,11 +35,11 @@
     },
     "risk": {
       "total": 0,
-      "ultimo": "08:00 kill-switch OK · parada OK · 0 stops vigilados"
+      "ultimo": "12:00 kill-switch OK · parada OK · 0 stops vigilados"
     },
     "logger": {
-      "lineas": 245,
-      "ultimo": "08:00 ciclo guardado · capital 300.00 USDT · 0 abiertas"
+      "lineas": 252,
+      "ultimo": "12:00 ciclo guardado · capital 300.00 USDT · 0 abiertas"
     }
   }
 }
