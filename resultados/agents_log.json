@@ -1,89 +1,5 @@
 [
  {
-  "ts": "2026-12-16 12:00:00",
-  "agente": "FILTER",
-  "simbolo": "BTCUSDT",
-  "texto": "BTC descarta · ATR insuficiente (< media de 100 velas)"
- },
- {
-  "ts": "2026-12-16 12:00:00",
-  "agente": "FILTER",
-  "simbolo": "ETHUSDT",
-  "texto": "ETH descarta · ATR insuficiente (< media de 100 velas)"
- },
- {
-  "ts": "2026-12-16 12:00:00",
-  "agente": "FILTER",
-  "simbolo": "SOLUSDT",
-  "texto": "SOL descarta · volumen insuficiente (< 1,5× media 20)"
- },
- {
-  "ts": "2026-12-16 12:00:00",
-  "agente": "RISK",
-  "simbolo": "ALL",
-  "texto": "kill-switch OK · parada OK · 0 stops vigilados"
- },
- {
-  "ts": "2026-12-16 12:00:00",
-  "agente": "ANALYST",
-  "simbolo": "ALL",
-  "texto": "sin candidatos"
- },
- {
-  "ts": "2026-12-16 12:00:00",
-  "agente": "LOGGER",
-  "simbolo": "ALL",
-  "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
- },
- {
-  "ts": "2026-12-16 16:00:00",
-  "agente": "SCOUT",
-  "simbolo": "ALL",
-  "texto": "vela 4h 16/12 16:00 UTC descargada · cierres BTC 43788.8, ETH 1352.19, SOL 53.84"
- },
- {
-  "ts": "2026-12-16 16:00:00",
-  "agente": "FILTER",
-  "simbolo": "BTCUSDT",
-  "texto": "BTC descarta · sin ruptura Donchian · EMA200d bajista"
- },
- {
-  "ts": "2026-12-16 16:00:00",
-  "agente": "FILTER",
-  "simbolo": "ETHUSDT",
-  "texto": "ETH descarta · sin ruptura Donchian · EMA200d bajista"
- },
- {
-  "ts": "2026-12-16 16:00:00",
-  "agente": "FILTER",
-  "simbolo": "SOLUSDT",
-  "texto": "SOL descarta · sin ruptura Donchian · EMA200d bajista"
- },
- {
-  "ts": "2026-12-16 16:00:00",
-  "agente": "RISK",
-  "simbolo": "ALL",
-  "texto": "kill-switch OK · parada OK · 0 stops vigilados"
- },
- {
-  "ts": "2026-12-16 16:00:00",
-  "agente": "ANALYST",
-  "simbolo": "ALL",
-  "texto": "sin candidatos"
- },
- {
-  "ts": "2026-12-16 16:00:00",
-  "agente": "LOGGER",
-  "simbolo": "ALL",
-  "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
- },
- {
-  "ts": "2026-12-16 20:00:00",
-  "agente": "SCOUT",
-  "simbolo": "ALL",
-  "texto": "vela 4h 16/12 20:00 UTC descargada · cierres BTC 44038, ETH 1360.46, SOL 54.21"
- },
- {
   "ts": "2026-12-16 20:00:00",
   "agente": "FILTER",
   "simbolo": "BTCUSDT",
@@ -1795,6 +1711,90 @@
  },
  {
   "ts": "2026-12-23 12:00:00",
+  "agente": "LOGGER",
+  "simbolo": "ALL",
+  "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
+ },
+ {
+  "ts": "2026-12-23 16:00:00",
+  "agente": "SCOUT",
+  "simbolo": "ALL",
+  "texto": "vela 4h 23/12 16:00 UTC descargada · cierres BTC 47087.1, ETH 1515.07, SOL 59.4"
+ },
+ {
+  "ts": "2026-12-23 16:00:00",
+  "agente": "FILTER",
+  "simbolo": "BTCUSDT",
+  "texto": "BTC descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-23 16:00:00",
+  "agente": "FILTER",
+  "simbolo": "ETHUSDT",
+  "texto": "ETH descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-23 16:00:00",
+  "agente": "FILTER",
+  "simbolo": "SOLUSDT",
+  "texto": "SOL descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-23 16:00:00",
+  "agente": "RISK",
+  "simbolo": "ALL",
+  "texto": "kill-switch OK · parada OK · 0 stops vigilados"
+ },
+ {
+  "ts": "2026-12-23 16:00:00",
+  "agente": "ANALYST",
+  "simbolo": "ALL",
+  "texto": "sin candidatos"
+ },
+ {
+  "ts": "2026-12-23 16:00:00",
+  "agente": "LOGGER",
+  "simbolo": "ALL",
+  "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
+ },
+ {
+  "ts": "2026-12-23 20:00:00",
+  "agente": "SCOUT",
+  "simbolo": "ALL",
+  "texto": "vela 4h 23/12 20:00 UTC descargada · cierres BTC 47067.7, ETH 1526.26, SOL 59.24"
+ },
+ {
+  "ts": "2026-12-23 20:00:00",
+  "agente": "FILTER",
+  "simbolo": "BTCUSDT",
+  "texto": "BTC descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-23 20:00:00",
+  "agente": "FILTER",
+  "simbolo": "ETHUSDT",
+  "texto": "ETH descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-23 20:00:00",
+  "agente": "FILTER",
+  "simbolo": "SOLUSDT",
+  "texto": "SOL descarta · sin ruptura Donchian · EMA200d bajista"
+ },
+ {
+  "ts": "2026-12-23 20:00:00",
+  "agente": "RISK",
+  "simbolo": "ALL",
+  "texto": "kill-switch OK · parada OK · 0 stops vigilados"
+ },
+ {
+  "ts": "2026-12-23 20:00:00",
+  "agente": "ANALYST",
+  "simbolo": "ALL",
+  "texto": "sin candidatos"
+ },
+ {
+  "ts": "2026-12-23 20:00:00",
   "agente": "LOGGER",
   "simbolo": "ALL",
   "texto": "ciclo guardado · capital 300.00 USDT · 0 abiertas"
